@@ -1,3 +1,4 @@
+import { Container } from '@chakra-ui/react';
 import {
 	Links,
 	Meta,
@@ -20,7 +21,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<Links />
 			</head>
 			<body>
-				<Provider>{children}</Provider>
+				<Provider>
+					<Container maxW="xl" p="0">
+						{children}
+					</Container>
+				</Provider>
 				<ScrollRestoration />
 				<Scripts />
 			</body>

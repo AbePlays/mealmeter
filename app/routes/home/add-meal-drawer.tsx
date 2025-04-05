@@ -1,0 +1,52 @@
+import { Button, CloseButton, Drawer, Field, Input } from '@chakra-ui/react';
+import { Form } from 'react-router';
+
+function AddMealDrawer() {
+	return (
+		<>
+			<Drawer.Backdrop />
+			<Drawer.Positioner>
+				<Drawer.Content>
+					<Drawer.Header>
+						<Drawer.Title>Add Meal</Drawer.Title>
+					</Drawer.Header>
+					<Drawer.Body>
+						<Form id="meal-form" method="post">
+							<Field.Root>
+								<Field.Label>Meal Name</Field.Label>
+								<Input name="meal-name" placeholder="e.g. Grilled Chicken" />
+							</Field.Root>
+							<Field.Root mt="4">
+								<Field.Label>Calories</Field.Label>
+								<Input name="calories" placeholder="e.g. 300" type="number" />
+							</Field.Root>
+							<Field.Root mt="4">
+								<Field.Label>Carbs</Field.Label>
+								<Input name="carbs" placeholder="e.g. 50" type="number" />
+							</Field.Root>
+							<Field.Root mt="4">
+								<Field.Label>Protein</Field.Label>
+								<Input name="protein" placeholder="e.g. 50" type="number" />
+							</Field.Root>
+						</Form>
+					</Drawer.Body>
+					<Drawer.Footer>
+						<Button
+							form="meal-form"
+							name="action"
+							type="submit"
+							value="submit-meal"
+						>
+							Save
+						</Button>
+					</Drawer.Footer>
+					<Drawer.CloseTrigger asChild>
+						<CloseButton size="sm" />
+					</Drawer.CloseTrigger>
+				</Drawer.Content>
+			</Drawer.Positioner>
+		</>
+	);
+}
+
+export { AddMealDrawer };
