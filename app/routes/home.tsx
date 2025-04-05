@@ -1,24 +1,29 @@
 import {
 	Box,
 	Button,
+	Card,
 	CloseButton,
 	Drawer,
 	Field,
+	For,
 	HStack,
 	Heading,
 	Input,
 	Portal,
 	RadioGroup,
 	Select,
+	Spacer,
 	Text,
 	VStack,
 	createListCollection,
 } from '@chakra-ui/react';
-import { LuPlus } from 'react-icons/lu';
+import { and, gte, lt } from 'drizzle-orm';
+import { LuBox, LuPlus } from 'react-icons/lu';
 import { Form } from 'react-router';
 
 import { db } from '~/db';
 import { foodLogsTable, mealsTable } from '~/db/schema';
+import { toTitleCase } from '~/utils/to-title-case';
 import type { Route } from './+types/home';
 
 export function meta() {
@@ -90,13 +95,37 @@ export async function action({ request }: Route.ActionArgs) {
 	throw new Error('Invalid action');
 }
 
-export async function loader({ request }: Route.LoaderArgs) {
-	const meals = await db.select().from(mealsTable);
-	return { meals };
+export async function loader() {
+	const today = new Date();
+	const startOfDay = new Date(
+		today.getFullYear(),
+		today.getMonth(),
+		today.getDate(),
+	);
+	const endOfDay = new Date(
+		today.getFullYear(),
+		today.getMonth(),
+		today.getDate() + 1,
+	);
+
+	const [meals, foodLog] = await Promise.all([
+		db.select().from(mealsTable),
+		db
+			.select()
+			.from(foodLogsTable)
+			.where(
+				and(
+					gte(foodLogsTable.createdAt, startOfDay),
+					lt(foodLogsTable.createdAt, endOfDay),
+				),
+			),
+	]);
+
+	return { meals, foodLog };
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-	const { meals: mealsFromDb } = loaderData;
+	const { meals: mealsFromDb, foodLog: foodLogFromDb } = loaderData;
 
 	const meals = createListCollection({
 		items: mealsFromDb.map((item) => ({
@@ -196,7 +225,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 									<Form id="meal-log-form" method="post">
 										<Field.Root>
 											<Field.Label>Meal Type</Field.Label>
-											<RadioGroup.Root defaultValue="1" name="meal-type">
+											<RadioGroup.Root
+												defaultValue="breakfast"
+												name="meal-type"
+											>
 												<HStack gap="6">
 													{mealTypes.map((item) => (
 														<RadioGroup.Item
@@ -263,6 +295,57 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 					</Portal>
 				</Drawer.Root>
 			</HStack>
+
+			<Box mt="5">
+				<Heading size="lg">Today's Meals</Heading>
+				<VStack mt="5" spaceY="5">
+					<For
+						each={foodLogFromDb}
+						fallback={
+							<VStack textAlign="center" fontWeight="medium">
+								<LuBox />
+								No items to show
+							</VStack>
+						}
+					>
+						{(food) => {
+							const meal = mealsFromDb.find((meal) => meal.id === food.mealId);
+							if (!meal) throw new Error(`Meal not found for food ${food.id}`);
+
+							return (
+								<Card.Root key={food.id} size="sm" w="full">
+									<Card.Header>
+										<Heading size="lg">{toTitleCase(food.mealType)}</Heading>
+									</Card.Header>
+									<Card.Body>
+										<Text fontWeight="medium" fontSize="lg">
+											{meal.name} x {food.servings}
+										</Text>
+
+										<VStack mt="2">
+											<HStack justify="space-between" w="full">
+												<Text>Total Calories:</Text>
+												<Text>{meal.calories * food.servings}</Text>
+											</HStack>
+
+											<HStack justify="space-between" w="full">
+												<Text>Total Carbohydrates:</Text>
+												<Text>{meal.carbohydrates * food.servings}</Text>
+											</HStack>
+
+											<HStack justify="space-between" w="full">
+												<Text>Total Protein:</Text>
+												<Text>{meal.protein * food.servings}</Text>
+											</HStack>
+										</VStack>
+									</Card.Body>
+								</Card.Root>
+							);
+						}}
+					</For>
+				</VStack>
+				<Spacer />
+			</Box>
 		</Box>
 	);
 }
