@@ -1,4 +1,5 @@
 import {
+	Accordion,
 	Box,
 	Button,
 	Drawer,
@@ -98,18 +99,20 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
 			<Box mt="5">
 				<Heading size="lg">Today's Meals</Heading>
-				<VStack mt="5" spaceY="5">
-					<For
-						each={processedFoodLogs}
-						fallback={
-							<VStack fontWeight="medium" mt="16" textAlign="center">
-								<LuBox />
-								No items to show
-							</VStack>
-						}
-					>
-						{(item) => <MealCard key={item.type} item={item} meals={meals} />}
-					</For>
+				<VStack mt="5">
+					<Accordion.Root collapsible multiple spaceY="5" variant="plain">
+						<For
+							each={processedFoodLogs}
+							fallback={
+								<VStack fontWeight="medium" mt="16" textAlign="center">
+									<LuBox />
+									No items to show
+								</VStack>
+							}
+						>
+							{(item) => <MealCard key={item.type} item={item} meals={meals} />}
+						</For>
+					</Accordion.Root>
 				</VStack>
 				<Spacer />
 			</Box>
