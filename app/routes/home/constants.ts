@@ -3,4 +3,4 @@ export const MealTypes = [
 	{ label: 'Lunch', value: 'lunch' },
 	{ label: 'Dinner', value: 'dinner' },
 	{ label: 'Snack', value: 'snack' },
-];
+] as const;

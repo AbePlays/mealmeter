@@ -16,6 +16,7 @@ import type { Route } from './+types';
 import { actionFn } from './action.server';
 import { AddMealDrawer } from './add-meal-drawer';
 import { AddMealLogDrawer } from './add-meal-log-drawer';
+import { processFoodLogs } from './helpers';
 import { loaderFn } from './loader.server';
 import { MealCard } from './meal-card';
 
@@ -32,6 +33,7 @@ export const loader = loaderFn;
 
 export default function Home({ loaderData }: Route.ComponentProps) {
 	const { meals, foodLogs } = loaderData;
+	const processedFoodLogs = processFoodLogs(foodLogs);
 
 	return (
 		<Box p="5">
@@ -39,7 +41,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 				<Heading as="h1">Welcome to MealMeter!</Heading>
 				<Text>Start tracking your meals and calories today!</Text>
 			</VStack>
-			<HStack mt="5">
+			<HStack mt="5" gap="5">
 				<Drawer.Root placement="bottom">
 					<Drawer.Backdrop />
 					<Drawer.Trigger asChild>
@@ -71,7 +73,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 				<Heading size="lg">Today's Meals</Heading>
 				<VStack mt="5" spaceY="5">
 					<For
-						each={foodLogs}
+						each={processedFoodLogs}
 						fallback={
 							<VStack fontWeight="medium" mt="16" textAlign="center">
 								<LuBox />
@@ -79,12 +81,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 							</VStack>
 						}
 					>
-						{(food) => {
-							const meal = meals.find((meal) => meal.id === food.mealId);
-							if (!meal) throw new Error(`Meal not found for food ${food.id}`);
-
-							return <MealCard key={food.id} log={food} meal={meal} />;
-						}}
+						{(item) => <MealCard key={item.type} item={item} meals={meals} />}
 					</For>
 				</VStack>
 				<Spacer />

@@ -1,40 +1,75 @@
-import { Card, Heading, HStack, Text, VStack } from '@chakra-ui/react';
-import type { foodLogsTable, mealsTable } from '~/db/schema';
+import { Card, For, Heading, HStack, Text, VStack } from '@chakra-ui/react';
+import type { mealsTable } from '~/db/schema';
 
 import { toTitleCase } from '~/utils/to-title-case';
+import type { FoodLog } from './types';
 
 type MealCardProps = {
-	meal: typeof mealsTable.$inferSelect;
-	log: typeof foodLogsTable.$inferSelect;
+	item: FoodLog[number];
+	meals: (typeof mealsTable.$inferSelect)[];
 };
 
 function MealCard(props: MealCardProps) {
-	const { log, meal } = props;
+	const { item, meals } = props;
 
 	return (
-		<Card.Root size="sm" w="full">
+		<Card.Root size="sm" w="full" shadow="xs">
 			<Card.Header>
-				<Heading size="lg">{toTitleCase(log.mealType)}</Heading>
+				<Heading size="lg">{toTitleCase(item.type)}</Heading>
 			</Card.Header>
 			<Card.Body>
-				<Text fontWeight="medium" fontSize="lg">
-					{meal.name} x {log.servings}
-				</Text>
+				<For each={item.logs}>
+					{(food) => {
+						const meal = meals.find((meal) => meal.id === food.mealId);
+						if (!meal)
+							throw new Error(`Meal not found for food log ${food.id}`);
+
+						return (
+							<Text fontWeight="medium" fontSize="lg" key={food.id}>
+								{meal.name} &times; {food.servings}
+							</Text>
+						);
+					}}
+				</For>
 
 				<VStack mt="2">
 					<HStack justify="space-between" w="full">
 						<Text>Total Calories:</Text>
-						<Text>{meal.calories * log.servings}</Text>
+						<Text>
+							{item.logs.reduce((acc, log) => {
+								const meal = meals.find((meal) => meal.id === log.mealId);
+								if (!meal)
+									throw new Error(`Meal not found for food log ${log.id}`);
+
+								return acc + meal.calories * log.servings;
+							}, 0)}
+						</Text>
 					</HStack>
 
 					<HStack justify="space-between" w="full">
 						<Text>Total Carbohydrates:</Text>
-						<Text>{meal.carbohydrates * log.servings}</Text>
+						<Text>
+							{item.logs.reduce((acc, log) => {
+								const meal = meals.find((meal) => meal.id === log.mealId);
+								if (!meal)
+									throw new Error(`Meal not found for food log ${log.id}`);
+
+								return acc + meal.carbohydrates * log.servings;
+							}, 0)}
+						</Text>
 					</HStack>
 
 					<HStack justify="space-between" w="full">
 						<Text>Total Protein:</Text>
-						<Text>{meal.protein * log.servings}</Text>
+						<Text>
+							{item.logs.reduce((acc, log) => {
+								const meal = meals.find((meal) => meal.id === log.mealId);
+								if (!meal)
+									throw new Error(`Meal not found for food log ${log.id}`);
+
+								return acc + meal.protein * log.servings;
+							}, 0)}
+						</Text>
 					</HStack>
 				</VStack>
 			</Card.Body>
