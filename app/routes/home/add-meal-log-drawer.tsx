@@ -59,7 +59,7 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 									</HStack>
 								</RadioGroup.Root>
 							</Field.Root>
-							<Select.Root collection={meals} mt="4" name="meal-id">
+							<Select.Root collection={meals} mt="5" name="meal-id">
 								<Select.HiddenSelect />
 								<Select.Label>Meal</Select.Label>
 								<Select.Control>
@@ -81,9 +81,14 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 									</Select.Content>
 								</Select.Positioner>
 							</Select.Root>
-							<Field.Root mt="4">
+							<Field.Root mt="5">
 								<Field.Label>Servings</Field.Label>
-								<Input name="servings" placeholder="e.g. 2" type="number" />
+								<Input
+									name="servings"
+									placeholder="e.g. 2"
+									step="0.25"
+									type="number"
+								/>
 							</Field.Root>
 						</Form>
 					</Drawer.Body>

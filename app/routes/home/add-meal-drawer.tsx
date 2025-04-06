@@ -14,19 +14,47 @@ function AddMealDrawer() {
 						<Form id="meal-form" method="post">
 							<Field.Root>
 								<Field.Label>Meal Name</Field.Label>
-								<Input name="meal-name" placeholder="e.g. Grilled Chicken" />
+								<Input
+									name="meal-name"
+									placeholder="e.g. Grilled Chicken"
+									type="text"
+								/>
 							</Field.Root>
-							<Field.Root mt="4">
+							<Field.Root mt="5">
 								<Field.Label>Calories</Field.Label>
-								<Input name="calories" placeholder="e.g. 300" type="number" />
+								<Input
+									name="calories"
+									placeholder="e.g. 300"
+									step="0.25"
+									type="number"
+								/>
 							</Field.Root>
-							<Field.Root mt="4">
+							<Field.Root mt="5">
 								<Field.Label>Carbs</Field.Label>
-								<Input name="carbs" placeholder="e.g. 50" type="number" />
+								<Input
+									name="carbs"
+									placeholder="e.g. 50"
+									step="0.25"
+									type="number"
+								/>
 							</Field.Root>
-							<Field.Root mt="4">
+							<Field.Root mt="5">
 								<Field.Label>Protein</Field.Label>
-								<Input name="protein" placeholder="e.g. 50" type="number" />
+								<Input
+									name="protein"
+									placeholder="e.g. 50"
+									step="0.25"
+									type="number"
+								/>
+							</Field.Root>
+							<Field.Root mt="5">
+								<Field.Label>Fat</Field.Label>
+								<Input
+									name="fat"
+									placeholder="e.g. 50"
+									step="0.25"
+									type="number"
+								/>
 							</Field.Root>
 						</Form>
 					</Drawer.Body>

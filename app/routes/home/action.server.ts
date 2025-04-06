@@ -29,11 +29,13 @@ export async function actionFn({ request }: Route.ActionArgs) {
 		const calories = formData.get('calories');
 		const protein = formData.get('protein');
 		const carbohydrates = formData.get('carbs');
+		const fat = formData.get('fat');
 
 		const meal: typeof mealsTable.$inferInsert = {
 			calories: Number(calories),
 			protein: Number(protein),
 			carbohydrates: Number(carbohydrates),
+			fat: Number(fat),
 			name: String(mealName),
 		};
 
