@@ -1,6 +1,7 @@
 import { Container } from '@chakra-ui/react';
 import {
 	Links,
+	type LinksFunction,
 	Meta,
 	Outlet,
 	Scripts,
@@ -10,6 +11,10 @@ import {
 
 import { Provider } from '~/components/ui/provider';
 import type { Route } from './+types/root';
+
+export const links: LinksFunction = () => [
+	{ rel: 'manifest', href: '/site.webmanifest' },
+];
 
 export function Layout({ children }: { children: React.ReactNode }) {
 	return (

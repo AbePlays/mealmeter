@@ -1,3 +1,4 @@
+import { BarSegment, useChart } from '@chakra-ui/charts';
 import {
 	Accordion,
 	Box,
@@ -11,7 +12,6 @@ import {
 	Text,
 	VStack,
 } from '@chakra-ui/react';
-import { BarSegment, useChart } from '@chakra-ui/charts';
 import { LuBox, LuPlus } from 'react-icons/lu';
 
 import type { Route } from './+types';

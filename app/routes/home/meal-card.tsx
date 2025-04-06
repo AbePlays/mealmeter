@@ -2,8 +2,8 @@ import {
 	Accordion,
 	Box,
 	For,
-	Heading,
 	HStack,
+	Heading,
 	Text,
 	VStack,
 } from '@chakra-ui/react';
