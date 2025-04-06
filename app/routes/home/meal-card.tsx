@@ -42,12 +42,13 @@ function MealCard(props: MealCardProps) {
 									throw new Error(`Meal not found for food log ${log.id}`);
 
 								return acc + meal.calories * log.servings;
-							}, 0)}
+							}, 0)}{' '}
+							kcal
 						</Text>
 					</HStack>
 
 					<HStack justify="space-between" w="full">
-						<Text>Total Carbohydrates:</Text>
+						<Text>Total Carbs:</Text>
 						<Text>
 							{item.logs.reduce((acc, log) => {
 								const meal = meals.find((meal) => meal.id === log.mealId);
@@ -55,7 +56,8 @@ function MealCard(props: MealCardProps) {
 									throw new Error(`Meal not found for food log ${log.id}`);
 
 								return acc + meal.carbohydrates * log.servings;
-							}, 0)}
+							}, 0)}{' '}
+							g
 						</Text>
 					</HStack>
 
@@ -68,7 +70,22 @@ function MealCard(props: MealCardProps) {
 									throw new Error(`Meal not found for food log ${log.id}`);
 
 								return acc + meal.protein * log.servings;
-							}, 0)}
+							}, 0)}{' '}
+							g
+						</Text>
+					</HStack>
+
+					<HStack justify="space-between" w="full">
+						<Text>Total Fat:</Text>
+						<Text>
+							{item.logs.reduce((acc, log) => {
+								const meal = meals.find((meal) => meal.id === log.mealId);
+								if (!meal)
+									throw new Error(`Meal not found for food log ${log.id}`);
+
+								return acc + meal.fat * log.servings;
+							}, 0)}{' '}
+							g
 						</Text>
 					</HStack>
 				</VStack>

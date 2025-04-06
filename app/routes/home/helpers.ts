@@ -1,4 +1,4 @@
-import type { foodLogsTable } from '~/db/schema';
+import type { foodLogsTable, mealsTable } from '~/db/schema';
 import type { FoodLog, MealType } from './types';
 
 export function processFoodLogs(
@@ -26,4 +26,27 @@ export function processFoodLogs(
 	}, [] as FoodLog);
 
 	return mergedFoodLog;
+}
+
+export function prepareChartdata(
+	foodLogs: (typeof foodLogsTable.$inferSelect)[],
+	meals: (typeof mealsTable.$inferSelect)[],
+) {
+	const result = [
+		{ name: 'Carbs', value: 0, color: 'gray.600' },
+		{ name: 'Protein', value: 0, color: 'gray.500' },
+		{ name: 'Fat', value: 0, color: 'gray.400' },
+	];
+
+	for (const food of foodLogs) {
+		const meal = meals.find((meal) => meal.id === food.mealId);
+		if (!meal) throw new Error(`Meal not found for food log ${food.id}`);
+
+		const { carbohydrates, protein, fat } = meal;
+		result[0].value += carbohydrates * food.servings;
+		result[1].value += protein * food.servings;
+		result[2].value += fat * food.servings;
+	}
+
+	return result;
 }

@@ -6,6 +6,7 @@ export const mealsTable = pgTable('meals', {
 	calories: integer().notNull(),
 	carbohydrates: integer().notNull(),
 	protein: integer().notNull(),
+	fat: integer().notNull(),
 });
 
 export const foodLogsTable = pgTable('food_logs', {

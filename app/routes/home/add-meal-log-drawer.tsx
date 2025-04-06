@@ -23,10 +23,12 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 	const { dbMeals } = props;
 
 	const meals = createListCollection({
-		items: dbMeals.map((item) => ({
-			label: item.name,
-			value: item.id.toString(),
-		})),
+		items: dbMeals
+			.sort((a, b) => a.name.localeCompare(b.name))
+			.map((item) => ({
+				label: item.name,
+				value: item.id.toString(),
+			})),
 	});
 
 	return (

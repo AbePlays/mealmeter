@@ -10,13 +10,14 @@ import {
 	Text,
 	VStack,
 } from '@chakra-ui/react';
+import { BarSegment, useChart } from '@chakra-ui/charts';
 import { LuBox, LuPlus } from 'react-icons/lu';
 
 import type { Route } from './+types';
 import { actionFn } from './action.server';
 import { AddMealDrawer } from './add-meal-drawer';
 import { AddMealLogDrawer } from './add-meal-log-drawer';
-import { processFoodLogs } from './helpers';
+import { prepareChartdata, processFoodLogs } from './helpers';
 import { loaderFn } from './loader.server';
 import { MealCard } from './meal-card';
 
@@ -34,6 +35,17 @@ export const loader = loaderFn;
 export default function Home({ loaderData }: Route.ComponentProps) {
 	const { meals, foodLogs } = loaderData;
 	const processedFoodLogs = processFoodLogs(foodLogs);
+	const chart = useChart({
+		sort: { by: 'value', direction: 'desc' },
+		data: prepareChartdata(foodLogs, meals),
+	});
+
+	let totalCalories = 0;
+	for (const food of foodLogs) {
+		const meal = meals.find((meal) => meal.id === food.mealId);
+		if (!meal) throw new Error(`Meal not found for food log ${food.id}`);
+		totalCalories += meal.calories * food.servings;
+	}
 
 	return (
 		<Box p="5">
@@ -68,6 +80,21 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 					</Portal>
 				</Drawer.Root>
 			</HStack>
+
+			<Box display="flex" alignItems="baseline" gap="2" mt="5">
+				<Text fontSize="xl" fontWeight="medium">
+					{totalCalories}
+				</Text>
+				<Text>kcal consumed</Text>
+			</Box>
+
+			<BarSegment.Root chart={chart} barSize="3" mt="5">
+				<BarSegment.Content>
+					<BarSegment.Value />
+					<BarSegment.Bar gap="0.5" />
+					<BarSegment.Label />
+				</BarSegment.Content>
+			</BarSegment.Root>
 
 			<Box mt="5">
 				<Heading size="lg">Today's Meals</Heading>
