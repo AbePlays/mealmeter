@@ -96,13 +96,15 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 					<Text>kcal consumed</Text>
 				</Box>
 
-				<BarSegment.Root chart={chart} barSize="3" mt="5">
-					<BarSegment.Content>
-						<BarSegment.Value />
-						<BarSegment.Bar gap="0.5" />
-						<BarSegment.Label />
-					</BarSegment.Content>
-				</BarSegment.Root>
+				{totalCalories === 0 ? null : (
+					<BarSegment.Root chart={chart} barSize="3" mt="5">
+						<BarSegment.Content>
+							<BarSegment.Value />
+							<BarSegment.Bar gap="0.5" />
+							<BarSegment.Label />
+						</BarSegment.Content>
+					</BarSegment.Root>
+				)}
 
 				<Box mt="5">
 					<Heading size="lg">Today's Meals</Heading>
