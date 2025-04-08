@@ -8,7 +8,9 @@ import {
 	HStack,
 	Heading,
 	Portal,
+	Show,
 	Spacer,
+	Stat,
 	Text,
 	VStack,
 } from '@chakra-ui/react';
@@ -89,42 +91,42 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 					</Drawer.Root>
 				</HStack>
 
-				<Box display="flex" alignItems="baseline" gap="2" mt="5">
-					<Text fontSize="xl" fontWeight="medium">
-						{totalCalories}
-					</Text>
-					<Text>kcal consumed</Text>
-				</Box>
+				<Stat.Root mt="5">
+					<Stat.Label fontSize="md">Calories consumed today</Stat.Label>
+					<Stat.ValueText>{totalCalories} kcal</Stat.ValueText>
+				</Stat.Root>
 
-				{totalCalories === 0 ? null : (
+				<Show when={totalCalories !== 0}>
 					<BarSegment.Root chart={chart} barSize="3" mt="5">
 						<BarSegment.Content>
 							<BarSegment.Value />
 							<BarSegment.Bar gap="0.5" />
-							<BarSegment.Label />
+							<BarSegment.Label css={'> * {display: flex}'} />
 						</BarSegment.Content>
 					</BarSegment.Root>
-				)}
+				</Show>
 
 				<Box mt="5">
-					<Heading size="lg">Today's Meals</Heading>
-					<VStack mt="5">
-						<Accordion.Root collapsible multiple spaceY="5" variant="plain">
-							<For
-								each={processedFoodLogs}
-								fallback={
-									<VStack fontWeight="medium" mt="16" textAlign="center">
-										<LuBox />
-										No items to show
-									</VStack>
-								}
-							>
-								{(item) => (
-									<MealCard key={item.type} item={item} meals={meals} />
-								)}
-							</For>
-						</Accordion.Root>
-					</VStack>
+					<Heading size="xl">Today's Meals</Heading>
+					<Accordion.Root
+						collapsible
+						my="5"
+						multiple
+						spaceY="5"
+						variant="plain"
+					>
+						<For
+							each={processedFoodLogs}
+							fallback={
+								<VStack fontWeight="medium" mt="16" textAlign="center">
+									<LuBox />
+									No items to show
+								</VStack>
+							}
+						>
+							{(item) => <MealCard key={item.type} item={item} meals={meals} />}
+						</For>
+					</Accordion.Root>
 					<Spacer />
 				</Box>
 			</Box>

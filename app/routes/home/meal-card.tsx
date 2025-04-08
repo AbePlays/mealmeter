@@ -32,7 +32,7 @@ function MealCard(props: MealCardProps) {
 								throw new Error(`Meal not found for food log ${food.id}`);
 
 							return (
-								<Text fontWeight="normal" key={food.id} opacity="0.6">
+								<Text color="fg.muted" fontWeight="normal" key={food.id}>
 									{meal.name} &times; {food.servings}
 								</Text>
 							);
@@ -42,7 +42,7 @@ function MealCard(props: MealCardProps) {
 				<Accordion.ItemIndicator />
 			</Accordion.ItemTrigger>
 			<Accordion.ItemContent>
-				<VStack mt="2" opacity="0.6">
+				<VStack color="fg.muted" mt="2">
 					<HStack justify="space-between" w="full">
 						<Text>Total Calories:</Text>
 						<Text>
