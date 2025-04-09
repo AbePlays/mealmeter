@@ -15,8 +15,10 @@ import {
 	VStack,
 } from '@chakra-ui/react';
 import { LuBox, LuPlus } from 'react-icons/lu';
+import { useRevalidator } from 'react-router';
 import PullToRefresh from 'react-simple-pull-to-refresh';
 
+import { toaster } from '~/components/ui/toaster';
 import type { Route } from './+types';
 import { actionFn } from './action.server';
 import { AddMealDrawer } from './add-meal-drawer';
@@ -38,24 +40,36 @@ export const loader = loaderFn;
 
 export default function Home({ loaderData }: Route.ComponentProps) {
 	const { meals, foodLogs } = loaderData;
-	const processedFoodLogs = processFoodLogs(foodLogs);
-	const chart = useChart({
-		sort: { by: 'value', direction: 'desc' },
-		data: prepareChartdata(foodLogs, meals),
-	});
-
 	let totalCalories = 0;
 	for (const food of foodLogs) {
 		const meal = meals.find((meal) => meal.id === food.mealId);
 		if (!meal) throw new Error(`Meal not found for food log ${food.id}`);
 		totalCalories += meal.calories * food.servings;
 	}
+	const processedFoodLogs = processFoodLogs(foodLogs);
+
+	const chart = useChart({
+		sort: { by: 'value', direction: 'desc' },
+		data: prepareChartdata(foodLogs, meals),
+	});
+	const { revalidate } = useRevalidator();
 
 	return (
 		<PullToRefresh
-			maxPullDownDistance={50}
-			onRefresh={async () => window.location.reload()}
-			pullDownThreshold={20}
+			maxPullDownDistance={75}
+			onRefresh={async () => {
+				toaster.promise(
+					Promise.allSettled([
+						revalidate,
+						new Promise((resolve) => setTimeout(resolve, 1500)),
+					]),
+					{
+						success: { title: 'Refreshed successfully' },
+						error: { title: 'Failed to refresh' },
+						loading: { title: 'Refreshing...' },
+					},
+				);
+			}}
 			pullingContent={null}
 		>
 			<Box minH="vh" p="5">

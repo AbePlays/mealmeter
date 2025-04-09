@@ -66,7 +66,7 @@ function MealCard(props: MealCardProps) {
 									throw new Error(`Meal not found for food log ${log.id}`);
 
 								return acc + meal.carbohydrates * log.servings;
-							}, 0)}{' '}
+							}, 0)}
 							g
 						</Text>
 					</HStack>
@@ -80,7 +80,7 @@ function MealCard(props: MealCardProps) {
 									throw new Error(`Meal not found for food log ${log.id}`);
 
 								return acc + meal.protein * log.servings;
-							}, 0)}{' '}
+							}, 0)}
 							g
 						</Text>
 					</HStack>
@@ -94,7 +94,7 @@ function MealCard(props: MealCardProps) {
 									throw new Error(`Meal not found for food log ${log.id}`);
 
 								return acc + meal.fat * log.servings;
-							}, 0)}{' '}
+							}, 0)}
 							g
 						</Text>
 					</HStack>

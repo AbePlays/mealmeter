@@ -11,6 +11,7 @@ import {
 
 import { Provider } from '~/components/ui/provider';
 import type { Route } from './+types/root';
+import { Toaster } from './components/ui/toaster';
 
 export const links: LinksFunction = () => [
 	{ rel: 'manifest', href: '/site.webmanifest' },
@@ -27,6 +28,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 			</head>
 			<body>
 				<Provider>
+					<Toaster />
 					<Container maxW="xl" p="0">
 						{children}
 					</Container>
