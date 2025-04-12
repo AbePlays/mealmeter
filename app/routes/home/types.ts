@@ -7,3 +7,5 @@ export type FoodLog = {
 	type: MealType;
 	logs: (typeof foodLogsTable.$inferSelect)[];
 }[];
+
+export type DrawerState = 'none' | 'add-meal' | 'add-meal-log';

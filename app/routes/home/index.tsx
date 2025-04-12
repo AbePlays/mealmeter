@@ -14,6 +14,7 @@ import {
 	Text,
 	VStack,
 } from '@chakra-ui/react';
+import { useEffect, useState } from 'react';
 import { LuBox, LuPlus } from 'react-icons/lu';
 import { useRevalidator } from 'react-router';
 import PullToRefresh from 'react-simple-pull-to-refresh';
@@ -26,6 +27,7 @@ import { AddMealLogDrawer } from './add-meal-log-drawer';
 import { prepareChartdata, processFoodLogs } from './helpers';
 import { loaderFn } from './loader.server';
 import { MealCard } from './meal-card';
+import type { DrawerState } from './types';
 
 export function meta() {
 	return [
@@ -38,7 +40,7 @@ export const action = actionFn;
 
 export const loader = loaderFn;
 
-export default function Home({ loaderData }: Route.ComponentProps) {
+export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 	const { meals, foodLogs } = loaderData;
 	let totalCalories = 0;
 	for (const food of foodLogs) {
@@ -53,6 +55,13 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 		data: prepareChartdata(foodLogs, meals),
 	});
 	const { revalidate } = useRevalidator();
+	const [drawer, setDrawer] = useState<DrawerState>('none');
+
+	useEffect(() => {
+		if (actionData?.success) {
+			setDrawer('none');
+		}
+	}, [actionData]);
 
 	return (
 		<PullToRefresh
@@ -77,8 +86,13 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 					<Heading as="h1">Welcome to MealMeter!</Heading>
 					<Text>Start tracking your meals and calories today!</Text>
 				</VStack>
+
 				<HStack mt="5" gap="5">
-					<Drawer.Root placement="bottom">
+					<Drawer.Root
+						onOpenChange={({ open }) => setDrawer(open ? 'add-meal' : 'none')}
+						open={drawer === 'add-meal'}
+						placement="bottom"
+					>
 						<Drawer.Backdrop />
 						<Drawer.Trigger asChild>
 							<Button variant="surface">
@@ -91,7 +105,13 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 						</Portal>
 					</Drawer.Root>
 
-					<Drawer.Root placement="bottom">
+					<Drawer.Root
+						onOpenChange={({ open }) =>
+							setDrawer(open ? 'add-meal-log' : 'none')
+						}
+						open={drawer === 'add-meal-log'}
+						placement="bottom"
+					>
 						<Drawer.Backdrop />
 						<Drawer.Trigger asChild>
 							<Button>
