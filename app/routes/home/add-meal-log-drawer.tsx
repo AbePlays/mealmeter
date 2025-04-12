@@ -2,6 +2,7 @@ import {
 	Button,
 	CloseButton,
 	Drawer,
+	type DrawerRootProps,
 	Field,
 	For,
 	HStack,
@@ -16,11 +17,12 @@ import type { mealsTable } from '~/db/schema';
 import { MealTypes } from './constants';
 
 type AddMealLogDrawerProps = {
+	date: Date;
 	dbMeals: (typeof mealsTable.$inferSelect)[];
-};
+} & Omit<DrawerRootProps, 'children'>;
 
 function AddMealLogDrawer(props: AddMealLogDrawerProps) {
-	const { dbMeals } = props;
+	const { date, dbMeals, ...rest } = props;
 
 	const meals = createListCollection({
 		items: dbMeals
@@ -32,7 +34,7 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 	});
 
 	return (
-		<>
+		<Drawer.Root {...rest}>
 			<Drawer.Backdrop />
 			<Drawer.Positioner>
 				<Drawer.Content>
@@ -90,6 +92,9 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 									type="number"
 								/>
 							</Field.Root>
+							<Field.Root hidden readOnly>
+								<Input name="date" value={date.toISOString()} />
+							</Field.Root>
 						</Form>
 					</Drawer.Body>
 					<Drawer.Footer>
@@ -107,7 +112,7 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 					</Drawer.CloseTrigger>
 				</Drawer.Content>
 			</Drawer.Positioner>
-		</>
+		</Drawer.Root>
 	);
 }
 

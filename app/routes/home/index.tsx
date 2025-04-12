@@ -3,22 +3,21 @@ import {
 	Accordion,
 	Box,
 	Button,
-	Drawer,
 	For,
 	HStack,
-	Heading,
+	Menu,
 	Portal,
 	Show,
 	Spacer,
 	Stat,
-	Text,
 	VStack,
 } from '@chakra-ui/react';
 import { useEffect, useState } from 'react';
 import { LuBox, LuPlus } from 'react-icons/lu';
-import { useRevalidator } from 'react-router';
+import { useRevalidator, useSearchParams } from 'react-router';
 import PullToRefresh from 'react-simple-pull-to-refresh';
 
+import { HorizontalCalendar } from '~/components/shared/horizontal-calendar';
 import { toaster } from '~/components/ui/toaster';
 import type { Route } from './+types';
 import { actionFn } from './action.server';
@@ -56,6 +55,10 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 	});
 	const { revalidate } = useRevalidator();
 	const [drawer, setDrawer] = useState<DrawerState>('none');
+	const [searchParams, setSearchParams] = useSearchParams();
+
+	const dateParam = searchParams.get('date');
+	const selectedDate = dateParam ? new Date(dateParam) : new Date();
 
 	useEffect(() => {
 		if (actionData?.success) {
@@ -82,53 +85,47 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 			pullingContent={null}
 		>
 			<Box minH="vh" p="5">
-				<VStack alignItems="left">
-					<Heading as="h1">Welcome to MealMeter!</Heading>
-					<Text>Start tracking your meals and calories today!</Text>
-				</VStack>
+				<HorizontalCalendar
+					selectedDate={selectedDate}
+					onDateChange={(date) => {
+						setSearchParams({ date: date.toISOString() });
+					}}
+				/>
 
-				<HStack mt="5" gap="5">
-					<Drawer.Root
-						onOpenChange={({ open }) => setDrawer(open ? 'add-meal' : 'none')}
-						open={drawer === 'add-meal'}
-						placement="bottom"
-					>
-						<Drawer.Backdrop />
-						<Drawer.Trigger asChild>
-							<Button variant="surface">
-								<LuPlus />
-								Add Meal
-							</Button>
-						</Drawer.Trigger>
-						<Portal>
-							<AddMealDrawer />
-						</Portal>
-					</Drawer.Root>
+				<HStack>
+					<Stat.Root mt="5">
+						<Stat.Label fontSize="md">Calories consumed</Stat.Label>
+						<Stat.ValueText>{totalCalories} kcal</Stat.ValueText>
+					</Stat.Root>
 
-					<Drawer.Root
-						onOpenChange={({ open }) =>
-							setDrawer(open ? 'add-meal-log' : 'none')
-						}
-						open={drawer === 'add-meal-log'}
-						placement="bottom"
+					<Menu.Root
+						onSelect={({ value }) => {
+							if (value === 'add-meal') {
+								setDrawer('add-meal');
+							} else if (value === 'add-meal-log') {
+								setDrawer('add-meal-log');
+							} else {
+								setDrawer('none');
+							}
+						}}
 					>
-						<Drawer.Backdrop />
-						<Drawer.Trigger asChild>
+						<Menu.Trigger asChild>
 							<Button>
 								<LuPlus />
-								Add Food Log
+								Add
 							</Button>
-						</Drawer.Trigger>
+						</Menu.Trigger>
 						<Portal>
-							<AddMealLogDrawer dbMeals={meals} />
+							<Menu.Positioner>
+								<Menu.Content>
+									<Menu.Item value="add-meal">Add Meal</Menu.Item>
+									<Menu.Separator />
+									<Menu.Item value="add-meal-log">Add Meal Log</Menu.Item>
+								</Menu.Content>
+							</Menu.Positioner>
 						</Portal>
-					</Drawer.Root>
+					</Menu.Root>
 				</HStack>
-
-				<Stat.Root mt="5">
-					<Stat.Label fontSize="md">Calories consumed today</Stat.Label>
-					<Stat.ValueText>{totalCalories} kcal</Stat.ValueText>
-				</Stat.Root>
 
 				<Show when={totalCalories !== 0}>
 					<BarSegment.Root chart={chart} barSize="3" mt="5">
@@ -140,30 +137,35 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 					</BarSegment.Root>
 				</Show>
 
-				<Box mt="5">
-					<Heading size="xl">Today's Meals</Heading>
-					<Accordion.Root
-						collapsible
-						my="5"
-						multiple
-						spaceY="5"
-						variant="plain"
+				<Accordion.Root collapsible my="5" multiple spaceY="5" variant="plain">
+					<For
+						each={processedFoodLogs}
+						fallback={
+							<VStack fontWeight="medium" mt="16" textAlign="center">
+								<LuBox />
+								No items to show
+							</VStack>
+						}
 					>
-						<For
-							each={processedFoodLogs}
-							fallback={
-								<VStack fontWeight="medium" mt="16" textAlign="center">
-									<LuBox />
-									No items to show
-								</VStack>
-							}
-						>
-							{(item) => <MealCard key={item.type} item={item} meals={meals} />}
-						</For>
-					</Accordion.Root>
-					<Spacer />
-				</Box>
+						{(item) => <MealCard key={item.type} item={item} meals={meals} />}
+					</For>
+				</Accordion.Root>
+				<Spacer />
 			</Box>
+
+			<AddMealDrawer
+				open={drawer === 'add-meal'}
+				onOpenChange={({ open }) => setDrawer(open ? 'add-meal' : 'none')}
+				placement="bottom"
+			/>
+
+			<AddMealLogDrawer
+				date={selectedDate}
+				dbMeals={meals}
+				open={drawer === 'add-meal-log'}
+				onOpenChange={({ open }) => setDrawer(open ? 'add-meal-log' : 'none')}
+				placement="bottom"
+			/>
 		</PullToRefresh>
 	);
 }

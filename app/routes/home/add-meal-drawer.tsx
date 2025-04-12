@@ -1,9 +1,16 @@
-import { Button, CloseButton, Drawer, Field, Input } from '@chakra-ui/react';
+import {
+	Button,
+	CloseButton,
+	Drawer,
+	type DrawerRootProps,
+	Field,
+	Input,
+} from '@chakra-ui/react';
 import { Form } from 'react-router';
 
-function AddMealDrawer() {
+function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 	return (
-		<>
+		<Drawer.Root {...props}>
 			<Drawer.Backdrop />
 			<Drawer.Positioner>
 				<Drawer.Content>
@@ -73,7 +80,7 @@ function AddMealDrawer() {
 					</Drawer.CloseTrigger>
 				</Drawer.Content>
 			</Drawer.Positioner>
-		</>
+		</Drawer.Root>
 	);
 }
 

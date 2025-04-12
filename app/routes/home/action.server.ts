@@ -11,11 +11,12 @@ export async function actionFn({ request }: Route.ActionArgs) {
 		const mealType = formData.get('meal-type');
 		const mealId = formData.get('meal-id');
 		const servings = formData.get('servings');
+		const date = formData.get('date');
 
 		const mealLog: typeof foodLogsTable.$inferInsert = {
 			mealType: String(mealType),
 			mealId: Number(mealId),
-			createdAt: new Date(),
+			createdAt: date ? new Date(date as string) : new Date(),
 			servings: Number(servings),
 		};
 
