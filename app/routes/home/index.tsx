@@ -12,6 +12,7 @@ import {
 	Stat,
 	VStack,
 } from '@chakra-ui/react';
+import { format, parse } from 'date-fns';
 import { useEffect, useState } from 'react';
 import { LuBox, LuPlus } from 'react-icons/lu';
 import { useRevalidator, useSearchParams } from 'react-router';
@@ -58,7 +59,9 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 	const [searchParams, setSearchParams] = useSearchParams();
 
 	const dateParam = searchParams.get('date');
-	const selectedDate = dateParam ? new Date(+dateParam) : new Date();
+	const selectedDate = dateParam
+		? parse(dateParam, 'dd-MM-yyyy', new Date())
+		: new Date();
 
 	useEffect(() => {
 		if (actionData?.success) {
@@ -88,7 +91,7 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 				<HorizontalCalendar
 					selectedDate={selectedDate}
 					onDateChange={(date) => {
-						setSearchParams({ date: date.getTime().toString() });
+						setSearchParams({ date: format(date, 'dd-MM-yyyy') });
 					}}
 				/>
 

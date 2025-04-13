@@ -1,3 +1,5 @@
+import { parse } from 'date-fns';
+
 import { db } from '~/db';
 import { foodLogsTable, mealsTable } from '~/db/schema';
 import type { Route } from './+types';
@@ -11,12 +13,20 @@ export async function actionFn({ request }: Route.ActionArgs) {
 		const mealType = formData.get('meal-type');
 		const mealId = formData.get('meal-id');
 		const servings = formData.get('servings');
-		const date = formData.get('date');
+		const date = formData.get('date') as string;
+
+		const selectedDate = date
+			? parse(date, 'dd-MM-yyyy', new Date())
+			: new Date();
+
+		selectedDate.setMinutes(
+			selectedDate.getMinutes() - selectedDate.getTimezoneOffset(),
+		);
 
 		const mealLog: typeof foodLogsTable.$inferInsert = {
 			mealType: String(mealType),
 			mealId: Number(mealId),
-			createdAt: date ? new Date(date as string) : new Date(),
+			createdAt: selectedDate,
 			servings: Number(servings),
 		};
 

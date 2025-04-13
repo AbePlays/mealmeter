@@ -11,6 +11,7 @@ import {
 	Select,
 	createListCollection,
 } from '@chakra-ui/react';
+import { format } from 'date-fns';
 import { Form } from 'react-router';
 
 import type { mealsTable } from '~/db/schema';
@@ -93,7 +94,7 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 								/>
 							</Field.Root>
 							<Field.Root hidden readOnly>
-								<Input name="date" value={date.toISOString()} />
+								<Input name="date" value={format(date, 'dd-MM-yyyy')} />
 							</Field.Root>
 						</Form>
 					</Drawer.Body>
