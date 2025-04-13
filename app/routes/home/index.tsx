@@ -58,7 +58,7 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 	const [searchParams, setSearchParams] = useSearchParams();
 
 	const dateParam = searchParams.get('date');
-	const selectedDate = dateParam ? new Date(dateParam) : new Date();
+	const selectedDate = dateParam ? new Date(+dateParam) : new Date();
 
 	useEffect(() => {
 		if (actionData?.success) {
@@ -88,7 +88,7 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 				<HorizontalCalendar
 					selectedDate={selectedDate}
 					onDateChange={(date) => {
-						setSearchParams({ date: date.toISOString() });
+						setSearchParams({ date: date.getTime().toString() });
 					}}
 				/>
 

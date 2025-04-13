@@ -8,7 +8,7 @@ export async function loaderFn({ request }: Route.LoaderArgs) {
 	const url = new URL(request.url);
 	const dateParam = url.searchParams.get('date');
 
-	const selectedDate = dateParam ? new Date(dateParam) : new Date();
+	const selectedDate = dateParam ? new Date(+dateParam) : new Date();
 
 	const startOfDay = new Date(
 		selectedDate.getFullYear(),
