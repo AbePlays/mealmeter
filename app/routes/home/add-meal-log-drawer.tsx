@@ -12,6 +12,7 @@ import {
 	createListCollection,
 } from '@chakra-ui/react';
 import { format } from 'date-fns';
+import { useState } from 'react';
 import { Form } from 'react-router';
 
 import type { mealsTable } from '~/db/schema';
@@ -25,6 +26,8 @@ type AddMealLogDrawerProps = {
 function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 	const { date, dbMeals, ...rest } = props;
 
+	const [value, setValue] = useState<string[]>([]);
+
 	const meals = createListCollection({
 		items: dbMeals
 			.sort((a, b) => a.name.localeCompare(b.name))
@@ -33,6 +36,8 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 				value: item.id.toString(),
 			})),
 	});
+
+	const selectedMeal = dbMeals.find((meal) => meal.id === +value[0]);
 
 	return (
 		<Drawer.Root {...rest}>
@@ -62,7 +67,13 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 									</HStack>
 								</RadioGroup.Root>
 							</Field.Root>
-							<Select.Root collection={meals} mt="5" name="meal-id">
+							<Select.Root
+								collection={meals}
+								mt="5"
+								name="meal-id"
+								onValueChange={(e) => setValue(e.value)}
+								value={value}
+							>
 								<Select.HiddenSelect />
 								<Select.Label>Meal</Select.Label>
 								<Select.Control>
@@ -85,7 +96,14 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 								</Select.Positioner>
 							</Select.Root>
 							<Field.Root mt="5">
-								<Field.Label>Servings</Field.Label>
+								<HStack>
+									<Field.Label>Servings</Field.Label>
+									{selectedMeal ? (
+										<Field.HelperText>
+											({selectedMeal.servingSize} units per serving)
+										</Field.HelperText>
+									) : null}
+								</HStack>
 								<Input
 									name="servings"
 									placeholder="e.g. 2"

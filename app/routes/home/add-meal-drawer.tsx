@@ -63,6 +63,15 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 									type="number"
 								/>
 							</Field.Root>
+							<Field.Root mt="5">
+								<Field.Label>Serving Size</Field.Label>
+								<Input
+									name="serving-size"
+									placeholder="e.g. 50"
+									step="0.25"
+									type="number"
+								/>
+							</Field.Root>
 						</Form>
 					</Drawer.Body>
 					<Drawer.Footer>

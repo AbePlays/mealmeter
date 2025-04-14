@@ -41,6 +41,7 @@ export async function actionFn({ request }: Route.ActionArgs) {
 		const protein = formData.get('protein');
 		const carbohydrates = formData.get('carbs');
 		const fat = formData.get('fat');
+		const servingSize = formData.get('serving-size');
 
 		const meal: typeof mealsTable.$inferInsert = {
 			calories: Number(calories),
@@ -48,6 +49,7 @@ export async function actionFn({ request }: Route.ActionArgs) {
 			carbohydrates: Number(carbohydrates),
 			fat: Number(fat),
 			name: String(mealName),
+			servingSize: Number(servingSize),
 		};
 
 		await db.insert(mealsTable).values(meal);
