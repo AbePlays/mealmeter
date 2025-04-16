@@ -14,7 +14,20 @@ export function processFoodLogs(
 		const exisitingMealType = acc.find((item) => item.type === mealType);
 
 		if (exisitingMealType) {
-			exisitingMealType.logs.push(curr);
+			const existingLogIndex = exisitingMealType.logs.findIndex(
+				(item) => item.mealId === curr.mealId,
+			);
+
+			if (existingLogIndex !== -1) {
+				const existingLog = exisitingMealType.logs[existingLogIndex];
+				const updatedLog = {
+					...existingLog,
+					servings: +existingLog.servings + +curr.servings,
+				};
+				exisitingMealType.logs[existingLogIndex] = updatedLog;
+			} else {
+				exisitingMealType.logs.push(curr);
+			}
 		} else {
 			acc.push({
 				type: mealType as MealType,

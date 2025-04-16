@@ -20,6 +20,7 @@ import PullToRefresh from 'react-simple-pull-to-refresh';
 
 import { HorizontalCalendar } from '~/components/shared/horizontal-calendar';
 import { toaster } from '~/components/ui/toaster';
+import { formatNumber } from '~/utils/number';
 import type { Route } from './+types';
 import { actionFn } from './action.server';
 import { AddMealDrawer } from './add-meal-drawer';
@@ -98,7 +99,7 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 				<HStack>
 					<Stat.Root mt="5">
 						<Stat.Label fontSize="md">Calories consumed</Stat.Label>
-						<Stat.ValueText>{totalCalories} kcal</Stat.ValueText>
+						<Stat.ValueText>{formatNumber(totalCalories)} kcal</Stat.ValueText>
 					</Stat.Root>
 
 					<Menu.Root
