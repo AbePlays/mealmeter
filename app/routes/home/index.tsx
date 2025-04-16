@@ -134,9 +134,14 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 				<Show when={totalCalories !== 0}>
 					<BarSegment.Root chart={chart} barSize="3" mt="5">
 						<BarSegment.Content>
-							<BarSegment.Value />
+							<BarSegment.Value
+								css={{
+									'& > div': { gap: 0.25 },
+									'& > div::after': { content: `"g"` },
+								}}
+							/>
 							<BarSegment.Bar gap="0.5" />
-							<BarSegment.Label css={'> * {display: flex}'} />
+							<BarSegment.Label css={{ '& > div': { display: 'flex' } }} />
 						</BarSegment.Content>
 					</BarSegment.Root>
 				</Show>
