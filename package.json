@@ -38,7 +38,7 @@
     "@types/react-dom": "^19.1.2",
     "drizzle-kit": "^0.31.0",
     "react-router-devtools": "^1.1.10",
-    "tailwindcss": "^4.1.4",
+    "tailwindcss": "^4.1.6",
     "typescript": "^5.8.3",
     "vite": "^6.3.0",
     "vite-tsconfig-paths": "^5.1.4"
