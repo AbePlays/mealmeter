@@ -11,7 +11,7 @@
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
-    "@chakra-ui/charts": "^3.16.0",
+    "@chakra-ui/charts": "^3.19.1",
     "@chakra-ui/react": "^3.16.0",
     "@emotion/react": "^11.14.0",
     "@neondatabase/serverless": "^1.0.0",
