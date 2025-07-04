@@ -36,7 +36,7 @@
     "@types/node": "^22",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
-    "drizzle-kit": "^0.31.0",
+    "drizzle-kit": "^0.31.4",
     "react-router-devtools": "^1.1.10",
     "tailwindcss": "^4.1.4",
     "typescript": "^5.8.3",
