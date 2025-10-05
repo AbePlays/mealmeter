@@ -1,12 +1,12 @@
 import { Container } from '@chakra-ui/react';
 import {
+	isRouteErrorResponse,
 	Links,
 	type LinksFunction,
 	Meta,
 	Outlet,
 	Scripts,
 	ScrollRestoration,
-	isRouteErrorResponse,
 } from 'react-router';
 
 import { Provider } from '~/components/ui/provider';

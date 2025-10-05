@@ -18,6 +18,7 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 						<Drawer.Title>Add Meal</Drawer.Title>
 					</Drawer.Header>
 					<Drawer.Body>
+						{/** biome-ignore lint/correctness/useUniqueElementIds: it is fine to use hard-coded id here */}
 						<Form id="meal-form" method="post">
 							<Field.Root>
 								<Field.Label>Meal Name</Field.Label>

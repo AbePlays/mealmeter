@@ -1,6 +1,7 @@
 import {
 	Button,
 	CloseButton,
+	createListCollection,
 	Drawer,
 	type DrawerRootProps,
 	Field,
@@ -9,7 +10,6 @@ import {
 	Input,
 	RadioGroup,
 	Select,
-	createListCollection,
 } from '@chakra-ui/react';
 import { format } from 'date-fns';
 import { useState } from 'react';
@@ -48,6 +48,7 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 						<Drawer.Title>What did you eat?</Drawer.Title>
 					</Drawer.Header>
 					<Drawer.Body>
+						{/** biome-ignore lint/correctness/useUniqueElementIds: it is fine to use hard-coded id here */}
 						<Form id="meal-log-form" method="post">
 							<Field.Root>
 								<Field.Label>Meal Type</Field.Label>
