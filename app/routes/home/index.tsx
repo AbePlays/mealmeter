@@ -15,7 +15,7 @@ import {
 import { format, parse } from 'date-fns';
 import { useEffect, useState } from 'react';
 import { LuBox, LuPlus } from 'react-icons/lu';
-import { useRevalidator, useSearchParams } from 'react-router';
+import { Link, useRevalidator, useSearchParams } from 'react-router';
 import PullToRefresh from 'react-simple-pull-to-refresh';
 
 import { HorizontalCalendar } from '~/components/shared/horizontal-calendar';
@@ -88,7 +88,7 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 			}}
 			pullingContent={null}
 		>
-			<Box minH="vh" p="5">
+			<Box minH="vh" p="5" position="relative">
 				<HorizontalCalendar
 					selectedDate={selectedDate}
 					onDateChange={(date) => {
@@ -159,7 +159,12 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 						{(item) => <MealCard key={item.type} item={item} meals={meals} />}
 					</For>
 				</Accordion.Root>
-				<Spacer />
+
+				<Spacer height="12" />
+
+				<Button position="fixed" bottom="5" left="5" right="5">
+					<Link to="/insights">Nutrition Overview</Link>
+				</Button>
 			</Box>
 
 			<AddMealDrawer
