@@ -14,7 +14,7 @@ import {
 } from '@chakra-ui/react';
 import { format, parse } from 'date-fns';
 import { useEffect, useState } from 'react';
-import { LuBox, LuPlus } from 'react-icons/lu';
+import { LuBox, LuChartNoAxesColumn, LuPlus } from 'react-icons/lu';
 import { Link, useRevalidator, useSearchParams } from 'react-router';
 import PullToRefresh from 'react-simple-pull-to-refresh';
 
@@ -162,8 +162,11 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 
 				<Spacer height="12" />
 
-				<Button position="fixed" bottom="5" left="5" right="5">
-					<Link to="/insights">Nutrition Overview</Link>
+				<Button asChild position="fixed" bottom="5" left="5" right="5">
+					<Link to="/insights">
+						<LuChartNoAxesColumn />
+						Nutrition Overview
+					</Link>
 				</Button>
 			</Box>
 
