@@ -1,4 +1,4 @@
-import { registerSW } from 'virtual:pwa-register';
+import { useRegisterSW } from 'virtual:pwa-register/react';
 import { Container } from '@chakra-ui/react';
 import {
 	isRouteErrorResponse,
@@ -13,9 +13,7 @@ import type { Route } from './+types/root';
 import { Toaster } from './components/ui/toaster';
 
 export function Layout({ children }: { children: React.ReactNode }) {
-	if ('serviceWorker' in navigator) {
-		registerSW();
-	}
+	useRegisterSW();
 
 	return (
 		<html lang="en" suppressHydrationWarning>
