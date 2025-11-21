@@ -165,7 +165,7 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 				<Button asChild position="fixed" bottom="5" left="5" right="5">
 					<Link to="/insights">
 						<LuChartNoAxesColumn />
-						Nutrition Overview
+						Overview
 					</Link>
 				</Button>
 			</Box>
