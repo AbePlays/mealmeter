@@ -13,8 +13,6 @@ import type { Route } from './+types/root';
 import { Toaster } from './components/ui/toaster';
 
 export function Layout({ children }: { children: React.ReactNode }) {
-	useRegisterSW();
-
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<head>
@@ -38,6 +36,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+	useRegisterSW();
+
 	return <Outlet />;
 }
 
