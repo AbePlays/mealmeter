@@ -12,11 +12,11 @@ import { Provider } from '~/components/ui/provider';
 import type { Route } from './+types/root';
 import { Toaster } from './components/ui/toaster';
 
-if ('serviceWorker' in navigator) {
-	registerSW();
-}
-
 export function Layout({ children }: { children: React.ReactNode }) {
+	if ('serviceWorker' in navigator) {
+		registerSW();
+	}
+
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<head>
