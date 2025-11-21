@@ -1,6 +1,7 @@
 import {
 	Button,
 	CloseButton,
+	Combobox,
 	createListCollection,
 	Drawer,
 	type DrawerRootProps,
@@ -9,7 +10,8 @@ import {
 	HStack,
 	Input,
 	RadioGroup,
-	Select,
+	useFilter,
+	useListCollection,
 } from '@chakra-ui/react';
 import { format } from 'date-fns';
 import { useState } from 'react';
@@ -26,8 +28,6 @@ type AddMealLogDrawerProps = {
 function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 	const { date, dbMeals, ...rest } = props;
 
-	const [value, setValue] = useState<string[]>([]);
-
 	const meals = createListCollection({
 		items: dbMeals
 			.sort((a, b) => a.name.localeCompare(b.name))
@@ -36,6 +36,13 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 				value: item.id.toString(),
 			})),
 	});
+
+	const { contains } = useFilter({ sensitivity: 'base' });
+	const { collection, filter } = useListCollection({
+		initialItems: meals.items,
+		filter: contains,
+	});
+	const [value, setValue] = useState<string[]>([]);
 
 	const selectedMeal = dbMeals.find((meal) => meal.id === +value[0]);
 
@@ -67,34 +74,35 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 									</HStack>
 								</RadioGroup.Root>
 							</Field.Root>
-							<Select.Root
-								collection={meals}
+
+							<Combobox.Root
+								collection={collection}
 								mt="5"
-								name="meal-id"
+								onInputValueChange={(e) => filter(e.inputValue)}
 								onValueChange={(e) => setValue(e.value)}
 								value={value}
 							>
-								<Select.HiddenSelect />
-								<Select.Label>Meal</Select.Label>
-								<Select.Control>
-									<Select.Trigger>
-										<Select.ValueText placeholder="Select Meal" />
-									</Select.Trigger>
-									<Select.IndicatorGroup>
-										<Select.Indicator />
-									</Select.IndicatorGroup>
-								</Select.Control>
-								<Select.Positioner>
-									<Select.Content>
-										{meals.items.map((meal) => (
-											<Select.Item item={meal} key={meal.value}>
-												{meal.label}
-												<Select.ItemIndicator />
-											</Select.Item>
+								<Combobox.Label>Select Meal</Combobox.Label>
+								<Combobox.Control>
+									<Combobox.Input placeholder="Type to search" />
+									<Combobox.IndicatorGroup>
+										<Combobox.ClearTrigger />
+										<Combobox.Trigger />
+									</Combobox.IndicatorGroup>
+								</Combobox.Control>
+								<Combobox.Positioner>
+									<Combobox.Content>
+										<Combobox.Empty>No items found</Combobox.Empty>
+										{collection.items.map((item) => (
+											<Combobox.Item item={item} key={item.value}>
+												{item.label}
+												<Combobox.ItemIndicator />
+											</Combobox.Item>
 										))}
-									</Select.Content>
-								</Select.Positioner>
-							</Select.Root>
+									</Combobox.Content>
+								</Combobox.Positioner>
+							</Combobox.Root>
+
 							<Field.Root mt="5">
 								<HStack>
 									<Field.Label>Servings</Field.Label>
@@ -104,6 +112,7 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 										</Field.HelperText>
 									) : null}
 								</HStack>
+
 								<Input
 									inputMode="decimal"
 									name="servings"
@@ -112,9 +121,16 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 									type="number"
 								/>
 							</Field.Root>
+
 							<Field.Root hidden readOnly>
 								<Input name="date" value={format(date, 'dd-MM-yyyy')} />
 							</Field.Root>
+
+							{selectedMeal ? (
+								<Field.Root hidden readOnly>
+									<Input name="meal-id" value={selectedMeal.id} />
+								</Field.Root>
+							) : null}
 						</Form>
 					</Drawer.Body>
 					<Drawer.Footer>
