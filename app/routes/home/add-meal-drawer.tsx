@@ -18,7 +18,6 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 						<Drawer.Title>Add Meal</Drawer.Title>
 					</Drawer.Header>
 					<Drawer.Body>
-						{/** biome-ignore lint/correctness/useUniqueElementIds: it is fine to use hard-coded id here */}
 						<Form id="meal-form" method="post">
 							<Field.Root>
 								<Field.Label>Meal Name</Field.Label>
@@ -31,6 +30,7 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 							<Field.Root mt="5">
 								<Field.Label>Calories</Field.Label>
 								<Input
+									inputMode="decimal"
 									name="calories"
 									placeholder="e.g. 300"
 									step="0.25"
@@ -40,6 +40,7 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 							<Field.Root mt="5">
 								<Field.Label>Carbs</Field.Label>
 								<Input
+									inputMode="decimal"
 									name="carbs"
 									placeholder="e.g. 50"
 									step="0.25"
@@ -49,6 +50,7 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 							<Field.Root mt="5">
 								<Field.Label>Protein</Field.Label>
 								<Input
+									inputMode="decimal"
 									name="protein"
 									placeholder="e.g. 50"
 									step="0.25"
@@ -58,6 +60,7 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 							<Field.Root mt="5">
 								<Field.Label>Fat</Field.Label>
 								<Input
+									inputMode="decimal"
 									name="fat"
 									placeholder="e.g. 50"
 									step="0.25"
@@ -67,6 +70,7 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 							<Field.Root mt="5">
 								<Field.Label>Serving Size</Field.Label>
 								<Input
+									inputMode="decimal"
 									name="serving-size"
 									placeholder="e.g. 50"
 									step="0.25"

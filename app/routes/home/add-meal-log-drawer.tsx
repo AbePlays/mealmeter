@@ -48,7 +48,6 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 						<Drawer.Title>What did you eat?</Drawer.Title>
 					</Drawer.Header>
 					<Drawer.Body>
-						{/** biome-ignore lint/correctness/useUniqueElementIds: it is fine to use hard-coded id here */}
 						<Form id="meal-log-form" method="post">
 							<Field.Root>
 								<Field.Label>Meal Type</Field.Label>
@@ -106,6 +105,7 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 									) : null}
 								</HStack>
 								<Input
+									inputMode="decimal"
 									name="servings"
 									placeholder="e.g. 2"
 									step="0.25"
