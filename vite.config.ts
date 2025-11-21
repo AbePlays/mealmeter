@@ -8,6 +8,13 @@ export default defineConfig({
 		reactRouter(),
 		tsconfigPaths(),
 		VitePWA({
+			devOptions: { enabled: true },
+			manifest: {
+				name: 'MealMeter',
+				short_name: 'MealMeter',
+				description: 'A meal tracking app',
+				display: 'standalone',
+			},
 			registerType: 'autoUpdate',
 		}),
 	],

@@ -1,21 +1,20 @@
+import { registerSW } from 'virtual:pwa-register';
 import { Container } from '@chakra-ui/react';
 import {
 	isRouteErrorResponse,
 	Links,
-	type LinksFunction,
 	Meta,
 	Outlet,
 	Scripts,
 	ScrollRestoration,
 } from 'react-router';
-
 import { Provider } from '~/components/ui/provider';
 import type { Route } from './+types/root';
 import { Toaster } from './components/ui/toaster';
 
-// export const links: LinksFunction = () => [
-// 	{ rel: 'manifest', href: '/site.webmanifest' },
-// ];
+if ('serviceWorker' in navigator) {
+	registerSW();
+}
 
 export function Layout({ children }: { children: React.ReactNode }) {
 	return (
