@@ -1,4 +1,3 @@
-import { useRegisterSW } from 'virtual:pwa-register/react';
 import { Container } from '@chakra-ui/react';
 import {
 	isRouteErrorResponse,
@@ -36,8 +35,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-	useRegisterSW();
-
 	return <Outlet />;
 }
 
