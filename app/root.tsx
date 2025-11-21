@@ -17,13 +17,7 @@ export const links: LinksFunction = () => [
 	{
 		rel: 'icon',
 		href: '/favicon.ico',
-		sizes: '48x48',
-	},
-	{
-		rel: 'icon',
-		href: '/favicon.svg',
-		sizes: 'any',
-		type: 'image/svg+xml',
+		type: 'image/x-icon',
 	},
 	{
 		rel: 'apple-touch-icon',

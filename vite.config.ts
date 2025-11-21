@@ -10,24 +10,13 @@ export default defineConfig({
 		VitePWA({
 			devOptions: { enabled: true },
 			manifest: {
-				name: 'MealMeter',
-				short_name: 'MealMeter',
-				description: 'A meal tracking app',
-				display: 'standalone',
-				theme_color: '#ffffff',
 				background_color: '#ffffff',
-				orientation: 'portrait',
+				description: 'A meal tracking app',
+				display_override: ['standalone'],
+				display: 'standalone',
 				icons: [
-					{
-						src: 'pwa-64x64.png',
-						sizes: '64x64',
-						type: 'image/png',
-					},
-					{
-						src: 'pwa-192x192.png',
-						sizes: '192x192',
-						type: 'image/png',
-					},
+					{ src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
+					{ src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
 					{
 						src: 'pwa-512x512.png',
 						sizes: '512x512',
@@ -41,6 +30,13 @@ export default defineConfig({
 						purpose: 'maskable',
 					},
 				],
+				name: 'MealMeter',
+				orientation: 'portrait',
+				screenshots: [
+					{ sizes: '1290x2796', src: 'screenshot.png', type: 'image/png' },
+				],
+				short_name: 'MealMeter',
+				theme_color: '#ffffff',
 			},
 			registerType: 'autoUpdate',
 		}),
