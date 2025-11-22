@@ -65,7 +65,7 @@ export function HorizontalCalendar(props: HorizontalCalendarProps) {
 			const targetScroll =
 				elementOffset - containerWidth / 2 + elementWidth / 2;
 
-			scrollContainer.scrollTo({ left: targetScroll - 20, behavior: 'smooth' });
+			scrollContainer.scrollTo({ left: targetScroll - 20 });
 		}
 	}, [scrollableRef]);
 
@@ -83,7 +83,7 @@ export function HorizontalCalendar(props: HorizontalCalendarProps) {
 				</Button>
 			</Box>
 
-			<Box overflowX="auto" ref={setScrollableRef} mt="3">
+			<Box overflowX="auto" ref={setScrollableRef} height={66} mt="3">
 				<Box display="flex" spaceX="2">
 					{daysInMonth.map((day) => (
 						<Button
