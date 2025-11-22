@@ -39,6 +39,9 @@ export default defineConfig({
 				theme_color: '#ffffff',
 			},
 			registerType: 'autoUpdate',
+			workbox: {
+				globPatterns: ['**/*.{js,css,html,ico,png}'],
+			},
 		}),
 	],
 });

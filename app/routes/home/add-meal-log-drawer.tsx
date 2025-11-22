@@ -84,7 +84,7 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 							>
 								<Combobox.Label>Select Meal</Combobox.Label>
 								<Combobox.Control>
-									<Combobox.Input placeholder="Type to search" />
+									<Combobox.Input fontSize="md" placeholder="Type to search" />
 									<Combobox.IndicatorGroup>
 										<Combobox.ClearTrigger />
 										<Combobox.Trigger />
@@ -114,6 +114,7 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 								</HStack>
 
 								<Input
+									fontSize="md"
 									inputMode="decimal"
 									name="servings"
 									placeholder="e.g. 2"

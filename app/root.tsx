@@ -8,9 +8,10 @@ import {
 	Scripts,
 	ScrollRestoration,
 } from 'react-router';
+
 import { Provider } from '~/components/ui/provider';
+import { Toaster } from '~/components/ui/toaster';
 import type { Route } from './+types/root';
-import { Toaster } from './components/ui/toaster';
 
 export const links: LinksFunction = () => [
 	{ rel: 'manifest', href: '/manifest.webmanifest' },

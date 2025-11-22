@@ -102,7 +102,7 @@ export default function Insights({ loaderData }: Route.ComponentProps) {
 						dataKey={chart.key('date')}
 						tickFormatter={(value) => {
 							const date = parse(value, 'dd-MM-yyyy', new Date());
-							return format(date, 'dd/M');
+							return format(date, 'EEE dd');
 						}}
 						tickLine={false}
 					/>
