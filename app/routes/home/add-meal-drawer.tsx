@@ -22,6 +22,7 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 							<Field.Root>
 								<Field.Label>Meal Name</Field.Label>
 								<Input
+									fontSize="md"
 									name="meal-name"
 									placeholder="e.g. Grilled Chicken"
 									type="text"
@@ -30,6 +31,7 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 							<Field.Root mt="5">
 								<Field.Label>Calories</Field.Label>
 								<Input
+									fontSize="md"
 									inputMode="decimal"
 									name="calories"
 									placeholder="e.g. 300"
@@ -40,6 +42,7 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 							<Field.Root mt="5">
 								<Field.Label>Carbs</Field.Label>
 								<Input
+									fontSize="md"
 									inputMode="decimal"
 									name="carbs"
 									placeholder="e.g. 50"
@@ -50,6 +53,7 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 							<Field.Root mt="5">
 								<Field.Label>Protein</Field.Label>
 								<Input
+									fontSize="md"
 									inputMode="decimal"
 									name="protein"
 									placeholder="e.g. 50"
@@ -60,6 +64,7 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 							<Field.Root mt="5">
 								<Field.Label>Fat</Field.Label>
 								<Input
+									fontSize="md"
 									inputMode="decimal"
 									name="fat"
 									placeholder="e.g. 50"
@@ -70,6 +75,7 @@ function AddMealDrawer(props: Omit<DrawerRootProps, 'children'>) {
 							<Field.Root mt="5">
 								<Field.Label>Serving Size</Field.Label>
 								<Input
+									fontSize="md"
 									inputMode="decimal"
 									name="serving-size"
 									placeholder="e.g. 50"

@@ -179,6 +179,7 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 			<AddMealLogDrawer
 				date={selectedDate}
 				dbMeals={meals}
+				key={JSON.stringify(loaderData)}
 				open={drawer === 'add-meal-log'}
 				onOpenChange={({ open }) => setDrawer(open ? 'add-meal-log' : 'none')}
 				placement="bottom"
