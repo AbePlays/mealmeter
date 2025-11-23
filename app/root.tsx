@@ -12,6 +12,7 @@ import {
 import { Provider } from '~/components/ui/provider';
 import { Toaster } from '~/components/ui/toaster';
 import type { Route } from './+types/root';
+import { NavBar } from './nav-bar';
 
 export const links: LinksFunction = () => [
 	{ rel: 'manifest', href: '/site.webmanifest' },
@@ -32,6 +33,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 					<Container maxW="xl" p="0">
 						{children}
 					</Container>
+					<NavBar />
 				</Provider>
 				<ScrollRestoration />
 				<Scripts />

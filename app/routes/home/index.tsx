@@ -14,8 +14,8 @@ import {
 } from '@chakra-ui/react';
 import { format, parse } from 'date-fns';
 import { useEffect, useState } from 'react';
-import { LuBox, LuChartNoAxesColumn, LuPlus } from 'react-icons/lu';
-import { Link, useRevalidator, useSearchParams } from 'react-router';
+import { LuBox, LuPlus } from 'react-icons/lu';
+import { useRevalidator, useSearchParams } from 'react-router';
 import PullToRefresh from 'react-simple-pull-to-refresh';
 
 import { HorizontalCalendar } from '~/components/shared/horizontal-calendar';
@@ -160,14 +160,7 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 					</For>
 				</Accordion.Root>
 
-				<Spacer height="12" />
-
-				<Button asChild position="fixed" bottom="5" left="5" right="5">
-					<Link to="/insights">
-						<LuChartNoAxesColumn />
-						Nutrition Overview
-					</Link>
-				</Button>
+				<Spacer height="16" />
 			</Box>
 
 			<AddMealDrawer
