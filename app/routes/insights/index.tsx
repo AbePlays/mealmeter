@@ -1,15 +1,8 @@
 import { Chart, useChart } from '@chakra-ui/charts';
-import {
-	Box,
-	Link as CLink,
-	Heading,
-	SegmentGroup,
-	Stat,
-} from '@chakra-ui/react';
+import { Box, Heading, SegmentGroup, Stat } from '@chakra-ui/react';
 import { format, parse } from 'date-fns';
 import { useState } from 'react';
-import { LuReply } from 'react-icons/lu';
-import { Link } from 'react-router';
+import { useNavigate } from 'react-router';
 import {
 	Bar,
 	BarChart,
@@ -34,7 +27,7 @@ const ITEMS = [
 
 export function meta() {
 	return [
-		{ title: 'MealMeter' },
+		{ title: 'Insights - MealMeter' },
 		{ name: 'description', content: 'Insights into your meals' },
 	];
 }
@@ -44,6 +37,7 @@ export const loader = loaderFn;
 export default function Insights({ loaderData }: Route.ComponentProps) {
 	const processedData = groupByDate(loaderData.foodLogs, loaderData.meals);
 	const [currentKey, setCurrentKey] = useState<CurrentKey>('calories');
+	const navigate = useNavigate();
 
 	const chart = useChart({
 		data: processedData,
@@ -60,14 +54,7 @@ export default function Insights({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<Box p="5">
-			<CLink asChild>
-				<Link to="/">
-					<LuReply />
-					Back
-				</Link>
-			</CLink>
-
-			<Heading mt="5">Nutrition Overview</Heading>
+			<Heading fontSize="2xl">Nutrition Insights</Heading>
 
 			<SegmentGroup.Root
 				mt="5"
@@ -115,6 +102,7 @@ export default function Insights({ loaderData }: Route.ComponentProps) {
 					<Bar
 						dataKey={chart.key(currentKey)}
 						fill={chart.color(series?.color)}
+						onClick={(item) => navigate(`/?date=${item.payload.date}`)}
 					/>
 					<ReferenceLine
 						y={average}
