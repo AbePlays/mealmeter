@@ -9,10 +9,14 @@ import {
 	Spacer,
 	Text,
 } from '@chakra-ui/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LuEllipsis } from 'react-icons/lu';
 
+import type { mealsTable } from '~/db/schema';
 import type { Route } from './+types';
+import { actionFn } from './action.server';
+import { DeleteMealDrawer } from './delete-meal-drawer';
+import { EditMealDrawer } from './edit-meal-drawer';
 import { loaderFn } from './loader.server';
 
 export function meta() {
@@ -24,10 +28,22 @@ export function meta() {
 
 export const loader = loaderFn;
 
-export default function Meals({ loaderData }: Route.ComponentProps) {
-	const [drawer, setDrawer] = useState<'edit-meal' | 'delete-meal' | 'none'>(
-		'none',
-	);
+export const action = actionFn;
+
+export default function Meals({
+	actionData,
+	loaderData,
+}: Route.ComponentProps) {
+	const [drawer, setDrawer] = useState<{
+		type: 'edit-meal' | 'delete-meal' | 'none';
+		meta: { meal: typeof mealsTable.$inferSelect | null };
+	}>({ type: 'none', meta: { meal: null } });
+
+	useEffect(() => {
+		if (actionData?.success) {
+			setDrawer({ type: 'none', meta: { meal: null } });
+		}
+	}, [actionData]);
 
 	return (
 		<Box p="5">
@@ -45,11 +61,11 @@ export default function Meals({ loaderData }: Route.ComponentProps) {
 								<Menu.Root
 									onSelect={({ value }) => {
 										if (value === 'edit-meal') {
-											setDrawer('edit-meal');
+											setDrawer({ type: 'edit-meal', meta: { meal } });
 										} else if (value === 'delete-meal') {
-											setDrawer('delete-meal');
+											setDrawer({ type: 'delete-meal', meta: { meal } });
 										} else {
-											setDrawer('none');
+											setDrawer({ type: 'none', meta: { meal: null } });
 										}
 									}}
 								>
@@ -98,6 +114,32 @@ export default function Meals({ loaderData }: Route.ComponentProps) {
 			</Box>
 
 			<Spacer height="20" />
+
+			<EditMealDrawer
+				meal={drawer.meta.meal}
+				open={drawer.type === 'edit-meal'}
+				onOpenChange={({ open }) =>
+					setDrawer(
+						open
+							? { type: 'edit-meal', meta: { meal: null } }
+							: { type: 'none', meta: { meal: null } },
+					)
+				}
+				placement="bottom"
+			/>
+
+			<DeleteMealDrawer
+				meal={drawer.meta.meal}
+				open={drawer.type === 'delete-meal'}
+				onOpenChange={({ open }) =>
+					setDrawer(
+						open
+							? { type: 'delete-meal', meta: { meal: null } }
+							: { type: 'none', meta: { meal: null } },
+					)
+				}
+				placement="bottom"
+			/>
 		</Box>
 	);
 }
