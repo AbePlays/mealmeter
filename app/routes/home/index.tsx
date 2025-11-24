@@ -160,7 +160,7 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 					</For>
 				</Accordion.Root>
 
-				<Spacer height="16" />
+				<Spacer height="20" />
 			</Box>
 
 			<AddMealDrawer

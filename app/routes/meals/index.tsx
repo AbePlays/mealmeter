@@ -97,7 +97,7 @@ export default function Meals({ loaderData }: Route.ComponentProps) {
 				))}
 			</Box>
 
-			<Spacer height="16" />
+			<Spacer height="20" />
 		</Box>
 	);
 }

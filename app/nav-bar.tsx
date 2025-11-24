@@ -34,8 +34,9 @@ export function NavBar() {
 			justifyContent="space-evenly"
 			left={0}
 			position="fixed"
+			pb="8"
+			pt="4"
 			px="2"
-			py="4"
 			right={0}
 		>
 			<NavLink to="/" icon={<LuHouse size={20} />} label="Home" />
