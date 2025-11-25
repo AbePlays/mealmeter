@@ -39,13 +39,24 @@ export function NavBar() {
 			px="2"
 			right={0}
 		>
-			<NavLink to="/" icon={<LuHouse size={20} />} label="Home" />
 			<NavLink
-				to="/insights"
+				icon={<LuHouse size={20} />}
+				label="Home"
+				to="/"
+				viewTransition
+			/>
+			<NavLink
 				icon={<LuChartSpline size={20} />}
 				label="Insights"
+				to="/insights"
+				viewTransition
 			/>
-			<NavLink to="/meals" icon={<LuSalad size={20} />} label="Meals" />
+			<NavLink
+				icon={<LuSalad size={20} />}
+				label="Meals"
+				to="/meals"
+				viewTransition
+			/>
 		</Box>
 	);
 }

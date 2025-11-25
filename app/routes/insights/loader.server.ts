@@ -1,5 +1,6 @@
 import { endOfDay, parse, startOfDay } from 'date-fns';
 import { and, gte, lt } from 'drizzle-orm';
+
 import { db } from '~/db';
 import { foodLogsTable, mealsTable } from '~/db/schema';
 import type { Route } from './+types';
@@ -12,12 +13,12 @@ export async function loaderFn({ request }: Route.LoaderArgs) {
 		? parse(dateParam, 'dd-MM-yyyy', new Date())
 		: new Date();
 
-	selectedDate.setMinutes(
-		selectedDate.getMinutes() - selectedDate.getTimezoneOffset(),
+	const adjustedDate = new Date(
+		selectedDate.getTime() + 5 * 60 * 60 * 1000 + 30 * 60 * 1000,
 	);
 
 	const sevenDaysAgo = new Date(
-		selectedDate.getTime() - 7 * 24 * 60 * 60 * 1000,
+		adjustedDate.getTime() - 7 * 24 * 60 * 60 * 1000,
 	);
 
 	const [meals, foodLogs] = await Promise.all([
@@ -28,7 +29,7 @@ export async function loaderFn({ request }: Route.LoaderArgs) {
 			.where(
 				and(
 					gte(foodLogsTable.createdAt, startOfDay(sevenDaysAgo)),
-					lt(foodLogsTable.createdAt, endOfDay(selectedDate)),
+					lt(foodLogsTable.createdAt, endOfDay(adjustedDate)),
 				),
 			),
 	]);

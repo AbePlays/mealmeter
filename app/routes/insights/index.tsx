@@ -102,7 +102,9 @@ export default function Insights({ loaderData }: Route.ComponentProps) {
 					<Bar
 						dataKey={chart.key(currentKey)}
 						fill={chart.color(series?.color)}
-						onClick={(item) => navigate(`/?date=${item.payload.date}`)}
+						onClick={(item) =>
+							navigate(`/?date=${item.payload.date}`, { viewTransition: true })
+						}
 					/>
 					<ReferenceLine
 						y={average}
