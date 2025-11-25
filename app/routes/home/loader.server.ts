@@ -13,8 +13,8 @@ export async function loaderFn({ request }: Route.LoaderArgs) {
 		? parse(dateParam, 'dd-MM-yyyy', new Date())
 		: new Date();
 
-	selectedDate.setMinutes(
-		selectedDate.getMinutes() - selectedDate.getTimezoneOffset(),
+	const adjustedDate = new Date(
+		selectedDate.getTime() + 5 * 60 * 60 * 1000 + 30 * 60 * 1000,
 	);
 
 	const [meals, foodLogs] = await Promise.all([
@@ -24,8 +24,8 @@ export async function loaderFn({ request }: Route.LoaderArgs) {
 			.from(foodLogsTable)
 			.where(
 				and(
-					gte(foodLogsTable.createdAt, startOfDay(selectedDate)),
-					lt(foodLogsTable.createdAt, endOfDay(selectedDate)),
+					gte(foodLogsTable.createdAt, startOfDay(adjustedDate)),
+					lt(foodLogsTable.createdAt, endOfDay(adjustedDate)),
 				),
 			),
 	]);

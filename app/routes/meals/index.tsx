@@ -1,8 +1,12 @@
 import {
+	Bleed,
 	Box,
 	Button,
 	DataList,
+	Field,
 	Heading,
+	Input,
+	InputGroup,
 	Menu,
 	Portal,
 	Separator,
@@ -10,7 +14,8 @@ import {
 	Text,
 } from '@chakra-ui/react';
 import { useEffect, useState } from 'react';
-import { LuEllipsis } from 'react-icons/lu';
+import { LuEllipsis, LuSearch } from 'react-icons/lu';
+import { useSearchParams } from 'react-router';
 
 import type { mealsTable } from '~/db/schema';
 import type { Route } from './+types';
@@ -38,6 +43,7 @@ export default function Meals({
 		type: 'edit-meal' | 'delete-meal' | 'none';
 		meta: { meal: typeof mealsTable.$inferSelect | null };
 	}>({ type: 'none', meta: { meal: null } });
+	const [searchParams, setSearchParams] = useSearchParams();
 
 	useEffect(() => {
 		if (actionData?.success) {
@@ -47,7 +53,20 @@ export default function Meals({
 
 	return (
 		<Box p="5">
-			<Heading fontSize="2xl">My Meals</Heading>
+			<Heading fontSize="2xl"> My Meals</Heading>
+
+			<Field.Root mt="5">
+				<InputGroup startElement={<LuSearch size="16" />}>
+					<Input
+						aria-label="Search meals"
+						defaultValue={searchParams.get('search') || ''}
+						fontSize="md"
+						onChange={(e) => setSearchParams({ search: e.target.value })}
+						placeholder="Search meals"
+					/>
+				</InputGroup>
+			</Field.Root>
+
 			<Box as="ul" mt="5">
 				{loaderData.map((meal, index) => (
 					<Box as="li" key={meal.id}>
@@ -108,7 +127,11 @@ export default function Meals({
 							</DataList.Root>
 						</Box>
 
-						{index < loaderData.length - 1 ? <Separator /> : null}
+						{index < loaderData.length - 1 ? (
+							<Bleed inline="5">
+								<Separator />
+							</Bleed>
+						) : null}
 					</Box>
 				))}
 			</Box>
