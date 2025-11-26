@@ -2,6 +2,7 @@ import {
 	Bleed,
 	Box,
 	Button,
+	CloseButton,
 	DataList,
 	Field,
 	Heading,
@@ -15,7 +16,7 @@ import {
 } from '@chakra-ui/react';
 import { useEffect, useState } from 'react';
 import { LuEllipsis, LuSearch } from 'react-icons/lu';
-import { useSearchParams } from 'react-router';
+import { Form, useSearchParams } from 'react-router';
 
 import type { mealsTable } from '~/db/schema';
 import type { Route } from './+types';
@@ -55,17 +56,33 @@ export default function Meals({
 		<Box p="5">
 			<Heading fontSize="2xl"> My Meals</Heading>
 
-			<Field.Root mt="5">
-				<InputGroup startElement={<LuSearch size="16" />}>
-					<Input
-						aria-label="Search meals"
-						defaultValue={searchParams.get('search') || ''}
-						fontSize="md"
-						onChange={(e) => setSearchParams({ search: e.target.value })}
-						placeholder="Search meals"
-					/>
-				</InputGroup>
-			</Field.Root>
+			<Form>
+				<Field.Root mt="5">
+					<InputGroup
+						startElement={<LuSearch size="16" />}
+						endElement={
+							<CloseButton
+								mr="-2"
+								onClick={(e) => {
+									setSearchParams({ search: '' });
+									e.currentTarget.form?.reset();
+								}}
+								size="xs"
+							/>
+						}
+					>
+						<Input
+							aria-label="Search meals"
+							defaultValue={searchParams.get('search') || ''}
+							fontSize="md"
+							onChange={(e) => setSearchParams({ search: e.target.value })}
+							name="search"
+							placeholder="Search meals"
+							type="search"
+						/>
+					</InputGroup>
+				</Field.Root>
+			</Form>
 
 			<Box as="ul" mt="5">
 				{loaderData.map((meal, index) => (
