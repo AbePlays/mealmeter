@@ -19,6 +19,7 @@ import { useState } from 'react';
 import { Form } from 'react-router';
 
 import type { mealsTable } from '~/db/schema';
+import { pluralize } from '~/utils/pluralize';
 import { MealTypes } from './constants';
 
 type AddMealLogDrawerProps = {
@@ -113,7 +114,9 @@ function AddMealLogDrawer(props: AddMealLogDrawerProps) {
 										<Field.Label>Servings</Field.Label>
 										{selectedMeal ? (
 											<Field.HelperText>
-												({selectedMeal.servingSize} units per serving)
+												({selectedMeal.servingSize}{' '}
+												{pluralize(selectedMeal.servingSize, 'unit')} per
+												serving)
 											</Field.HelperText>
 										) : null}
 									</HStack>

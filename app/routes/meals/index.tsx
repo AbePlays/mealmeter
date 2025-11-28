@@ -19,6 +19,7 @@ import { LuEllipsis, LuSearch } from 'react-icons/lu';
 import { Form, useSearchParams } from 'react-router';
 
 import type { mealsTable } from '~/db/schema';
+import { pluralize } from '~/utils/pluralize';
 import type { Route } from './+types';
 import { actionFn } from './action.server';
 import { DeleteMealDrawer } from './delete-meal-drawer';
@@ -54,7 +55,9 @@ export default function Meals({
 
 	return (
 		<Box p="5">
-			<Heading fontSize="2xl"> My Meals</Heading>
+			<Heading as="h1" fontSize="2xl">
+				My Meals
+			</Heading>
 
 			<Form>
 				<Field.Root mt="5">
@@ -62,6 +65,7 @@ export default function Meals({
 						startElement={<LuSearch size="16" />}
 						endElement={
 							<CloseButton
+								color="fg.muted"
 								mr="-2"
 								onClick={(e) => {
 									setSearchParams({ search: '' });
@@ -88,12 +92,21 @@ export default function Meals({
 				{loaderData.map((meal, index) => (
 					<Box as="li" key={meal.id}>
 						<Box pt={index === 0 ? '0' : '4'} pb="4">
-							<Box
-								display="flex"
-								alignItems="center"
-								justifyContent="space-between"
-							>
-								<Text fontWeight="semibold">{meal.name}</Text>
+							<Box display="flex" justifyContent="space-between">
+								<Box>
+									<Text as="span" fontWeight="semibold">
+										{meal.name}
+									</Text>
+									<Text
+										as="span"
+										color="fg.muted"
+										display="block"
+										fontSize="sm"
+									>
+										{meal.servingSize} {pluralize(meal.servingSize, 'unit')} per
+										serving
+									</Text>
+								</Box>
 								<Menu.Root
 									onSelect={({ value }) => {
 										if (value === 'edit-meal') {
