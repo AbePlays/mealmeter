@@ -10,11 +10,12 @@ import {
 	Show,
 	Spacer,
 	Stat,
+	Text,
 	VStack,
 } from '@chakra-ui/react';
 import { format, parse } from 'date-fns';
 import { useEffect, useState } from 'react';
-import { LuBox, LuPlus } from 'react-icons/lu';
+import { LuPlus, LuUtensils } from 'react-icons/lu';
 import { useRevalidator, useSearchParams } from 'react-router';
 import PullToRefresh from 'react-simple-pull-to-refresh';
 
@@ -96,8 +97,8 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 					}}
 				/>
 
-				<HStack>
-					<Stat.Root mt="5">
+				<HStack mt="5">
+					<Stat.Root>
 						<Stat.Label fontSize="md">Calories consumed</Stat.Label>
 						<Stat.ValueText>{formatNumber(totalCalories)} kcal</Stat.ValueText>
 					</Stat.Root>
@@ -150,9 +151,9 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 					<For
 						each={processedFoodLogs}
 						fallback={
-							<VStack fontWeight="medium" mt="16" textAlign="center">
-								<LuBox />
-								No items to show
+							<VStack fontWeight="medium" mt="24" textAlign="center">
+								<LuUtensils size="24" />
+								<Text as="span">No items to show</Text>
 							</VStack>
 						}
 					>
