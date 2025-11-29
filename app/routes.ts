@@ -4,4 +4,5 @@ export default [
 	route('/', 'routes/home/index.tsx'),
 	route('/insights', 'routes/insights/index.tsx'),
 	route('/meals', 'routes/meals/index.tsx'),
+	route('/workout', 'routes/workout/index.tsx'),
 ] satisfies RouteConfig;

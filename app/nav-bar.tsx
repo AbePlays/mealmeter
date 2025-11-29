@@ -1,5 +1,5 @@
 import { Box } from '@chakra-ui/react';
-import { LuChartSpline, LuHouse, LuSalad } from 'react-icons/lu';
+import { LuChartSpline, LuDumbbell, LuHouse, LuSalad } from 'react-icons/lu';
 import { type NavLinkProps, NavLink as RRNavLink } from 'react-router';
 
 function NavLink(
@@ -55,6 +55,12 @@ export function NavBar() {
 				icon={<LuSalad size={20} />}
 				label="Meals"
 				to="/meals"
+				viewTransition
+			/>
+			<NavLink
+				icon={<LuDumbbell size={20} />}
+				label="Workout"
+				to="/workout"
 				viewTransition
 			/>
 		</Box>

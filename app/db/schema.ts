@@ -1,4 +1,5 @@
 import {
+	boolean,
 	decimal,
 	integer,
 	pgTable,
@@ -24,4 +25,10 @@ export const foodLogsTable = pgTable('food_logs', {
 		.references(() => mealsTable.id),
 	mealType: varchar({ length: 50 }).notNull(),
 	servings: decimal().$type<number>().notNull(),
+});
+
+export const workoutLogsTable = pgTable('workout_logs', {
+	id: integer().primaryKey().generatedAlwaysAsIdentity(),
+	completed: boolean().notNull().default(false),
+	date: timestamp().notNull().unique(),
 });
