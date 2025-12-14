@@ -28,8 +28,9 @@ import { AddMealDrawer } from './add-meal-drawer';
 import { AddMealLogDrawer } from './add-meal-log-drawer';
 import { prepareChartdata, processFoodLogs } from './helpers';
 import { loaderFn } from './loader.server';
+import { MealBreakdownDrawer } from './meal-breakdown-drawer';
 import { MealCard } from './meal-card';
-import type { DrawerState } from './types';
+import type { DrawerState, FoodLog } from './types';
 
 export function meta() {
 	return [
@@ -58,6 +59,9 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 	});
 	const { revalidate } = useRevalidator();
 	const [drawer, setDrawer] = useState<DrawerState>('none');
+	const [selectedMeal, setSelectedMeal] = useState<
+		FoodLog[number]['logs'] | null
+	>(null);
 	const [searchParams, setSearchParams] = useSearchParams();
 
 	const dateParam = searchParams.get('date');
@@ -157,7 +161,17 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 							</VStack>
 						}
 					>
-						{(item) => <MealCard key={item.type} item={item} meals={meals} />}
+						{(item) => (
+							<MealCard
+								key={item.type}
+								item={item}
+								meals={meals}
+								triggerModel={() => {
+									setDrawer('meal-breakdown');
+									setSelectedMeal(item.logs);
+								}}
+							/>
+						)}
 					</For>
 				</Accordion.Root>
 
@@ -176,6 +190,14 @@ export default function Home({ actionData, loaderData }: Route.ComponentProps) {
 				key={JSON.stringify(loaderData)}
 				open={drawer === 'add-meal-log'}
 				onOpenChange={({ open }) => setDrawer(open ? 'add-meal-log' : 'none')}
+				placement="bottom"
+			/>
+
+			<MealBreakdownDrawer
+				meals={meals}
+				selectedMeals={selectedMeal!}
+				open={drawer === 'meal-breakdown'}
+				onOpenChange={({ open }) => setDrawer(open ? 'meal-breakdown' : 'none')}
 				placement="bottom"
 			/>
 		</PullToRefresh>

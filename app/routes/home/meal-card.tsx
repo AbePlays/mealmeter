@@ -4,21 +4,24 @@ import {
 	For,
 	Heading,
 	HStack,
+	IconButton,
 	Text,
 	VStack,
 } from '@chakra-ui/react';
-import type { mealsTable } from '~/db/schema';
+import { LuChartPie } from 'react-icons/lu';
 
+import type { mealsTable } from '~/db/schema';
 import { toTitleCase } from '~/utils/to-title-case';
 import type { FoodLog } from './types';
 
 type MealCardProps = {
 	item: FoodLog[number];
 	meals: (typeof mealsTable.$inferSelect)[];
+	triggerModel: VoidFunction;
 };
 
 function MealCard(props: MealCardProps) {
-	const { item, meals } = props;
+	const { item, meals, triggerModel } = props;
 
 	return (
 		<Accordion.Item value={item.type}>
@@ -39,7 +42,20 @@ function MealCard(props: MealCardProps) {
 						}}
 					</For>
 				</Box>
-				<Accordion.ItemIndicator />
+				<HStack>
+					<IconButton
+						color="fg.subtle"
+						onClick={(e) => {
+							e.stopPropagation();
+							triggerModel();
+						}}
+						size="xs"
+						variant="ghost"
+					>
+						<LuChartPie />
+					</IconButton>
+					<Accordion.ItemIndicator />
+				</HStack>
 			</Accordion.ItemTrigger>
 			<Accordion.ItemContent>
 				<VStack color="fg.muted" mt="2">
