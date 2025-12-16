@@ -1,6 +1,7 @@
 import {
 	Accordion,
 	Box,
+	Flex,
 	For,
 	Heading,
 	HStack,
@@ -25,23 +26,25 @@ function MealCard(props: MealCardProps) {
 
 	return (
 		<Accordion.Item value={item.type}>
-			<Accordion.ItemTrigger>
-				<Box flex="1">
-					<Heading size="lg">{toTitleCase(item.type)}</Heading>
-					<For each={item.logs}>
-						{(food) => {
-							const meal = meals.find((meal) => meal.id === food.mealId);
-							if (!meal)
-								throw new Error(`Meal not found for food log ${food.id}`);
+			<Flex alignItems="baseline">
+				<Accordion.ItemTrigger>
+					<Box flex="1">
+						<Heading size="lg">{toTitleCase(item.type)}</Heading>
+						<For each={item.logs}>
+							{(food) => {
+								const meal = meals.find((meal) => meal.id === food.mealId);
+								if (!meal)
+									throw new Error(`Meal not found for food log ${food.id}`);
 
-							return (
-								<Text color="fg.muted" fontWeight="normal" key={food.id}>
-									{meal.name} &times; {food.servings}
-								</Text>
-							);
-						}}
-					</For>
-				</Box>
+								return (
+									<Text color="fg.muted" fontWeight="normal" key={food.id}>
+										{meal.name} &times; {food.servings}
+									</Text>
+								);
+							}}
+						</For>
+					</Box>
+				</Accordion.ItemTrigger>
 				<HStack>
 					<IconButton
 						color="fg.subtle"
@@ -56,7 +59,7 @@ function MealCard(props: MealCardProps) {
 					</IconButton>
 					<Accordion.ItemIndicator />
 				</HStack>
-			</Accordion.ItemTrigger>
+			</Flex>
 			<Accordion.ItemContent>
 				<VStack color="fg.muted" mt="2">
 					<HStack justify="space-between" w="full">

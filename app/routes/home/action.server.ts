@@ -1,4 +1,5 @@
 import { parse } from 'date-fns';
+import { eq } from 'drizzle-orm';
 
 import { db } from '~/db';
 import { foodLogsTable, mealsTable } from '~/db/schema';
@@ -53,6 +54,14 @@ export async function actionFn({ request }: Route.ActionArgs) {
 		};
 
 		await db.insert(mealsTable).values(meal);
+
+		return { success: true };
+	}
+
+	if (action === 'delete-meal') {
+		const mealId = formData.get('meal-id');
+
+		await db.delete(foodLogsTable).where(eq(foodLogsTable.id, Number(mealId)));
 
 		return { success: true };
 	}
