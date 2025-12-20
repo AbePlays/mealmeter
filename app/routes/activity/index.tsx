@@ -10,14 +10,17 @@ import {
 import { addMonths, format, parse, startOfMonth, subMonths } from 'date-fns';
 import { useCallback, useMemo } from 'react';
 import {
-	LuCheck,
+	LuBicepsFlexed,
 	LuChevronLeft,
 	LuChevronRight,
+	LuFlame,
 	LuTarget,
+	LuVolleyball,
 	LuZap,
 } from 'react-icons/lu';
 import { Form, useSearchParams } from 'react-router';
 
+import { activities } from '~/db/schema';
 import type { Route } from './+types';
 import { actionFn } from './action.server';
 import { computeLongestStreak } from './helpers';
@@ -72,7 +75,7 @@ export default function Workout({ loaderData }: Route.ComponentProps) {
 	return (
 		<Box p="5">
 			<Heading as="h1" fontSize="2xl">
-				Workout
+				Activity
 			</Heading>
 
 			<HStack gap="3" mt="5">
@@ -85,7 +88,8 @@ export default function Workout({ loaderData }: Route.ComponentProps) {
 					</HStack>
 					<Stat.ValueText>
 						{loaderData.logs.reduce(
-							(acc, log) => acc + (log.completed ? 1 : 0),
+							(acc, log) =>
+								acc + (activities.includes(log.activityType) ? 1 : 0),
 							0,
 						)}
 					</Stat.ValueText>
@@ -173,9 +177,20 @@ export default function Workout({ loaderData }: Route.ComponentProps) {
 							new Date(currentDate.getFullYear(), currentDate.getMonth(), day),
 							'dd-MM-yyyy',
 						);
-						const isCompleted = loaderData.logs.find(
+
+						const activityType = loaderData.logs.find(
 							(log) => format(log.date, 'dd-MM-yyyy') === dateStr,
-						)?.completed;
+						)?.activityType;
+
+						const isCompleted = activities.includes(activityType);
+						const icon =
+							activityType === 'football' ? (
+								<LuVolleyball />
+							) : activityType === 'workout' ? (
+								<LuBicepsFlexed />
+							) : (
+								<LuFlame />
+							);
 
 						return (
 							<Button
@@ -186,7 +201,7 @@ export default function Workout({ loaderData }: Route.ComponentProps) {
 								value={dateStr}
 								variant={isCompleted ? 'solid' : 'surface'}
 							>
-								{isCompleted ? <LuCheck /> : <Text>{day}</Text>}
+								{isCompleted ? icon : <Text>{day}</Text>}
 							</Button>
 						);
 					})}

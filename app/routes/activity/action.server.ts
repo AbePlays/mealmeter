@@ -17,9 +17,27 @@ export async function actionFn({ request }: Route.ActionArgs) {
 		.where(eq(workoutLogsTable.date, formattedDate));
 
 	if (data.length) {
+		let newActivity: (typeof workoutLogsTable.$inferSelect)['activityType'] =
+			'none';
+
+		switch (data[0].activityType) {
+			case 'workout':
+				newActivity = 'football';
+				break;
+			case 'football':
+				newActivity = 'both';
+				break;
+			case 'both':
+				newActivity = 'none';
+				break;
+			case 'none':
+				newActivity = 'workout';
+				break;
+		}
+
 		const result = await db
 			.update(workoutLogsTable)
-			.set({ completed: !data[0].completed })
+			.set({ activityType: newActivity })
 			.where(eq(workoutLogsTable.date, formattedDate));
 
 		return result;
@@ -27,7 +45,7 @@ export async function actionFn({ request }: Route.ActionArgs) {
 
 	const result = await db
 		.insert(workoutLogsTable)
-		.values({ date: formattedDate, completed: true });
+		.values({ date: formattedDate, activityType: 'workout' });
 
 	return result;
 }

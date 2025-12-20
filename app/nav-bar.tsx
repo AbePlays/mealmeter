@@ -59,8 +59,8 @@ export function NavBar() {
 			/>
 			<NavLink
 				icon={<LuDumbbell size={20} />}
-				label="Workout"
-				to="/workout"
+				label="Activity"
+				to="/activity"
 				viewTransition
 			/>
 		</Box>

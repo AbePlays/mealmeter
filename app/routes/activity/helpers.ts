@@ -8,7 +8,7 @@ export function computeLongestStreak(
 
 	for (const log of logs) {
 		const d = log.date;
-		if (!log.completed) continue;
+		if (!log.activityType || log.activityType === 'none') continue;
 
 		completedDays.add(d.getDate()); // 1..31
 	}

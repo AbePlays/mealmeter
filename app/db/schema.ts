@@ -1,7 +1,7 @@
 import {
-	boolean,
 	decimal,
 	integer,
+	pgEnum,
 	pgTable,
 	timestamp,
 	varchar,
@@ -27,8 +27,12 @@ export const foodLogsTable = pgTable('food_logs', {
 	servings: decimal().$type<number>().notNull(),
 });
 
+export const activities = ['workout', 'football', 'both'] as const;
+
+const activityEnum = pgEnum('activity', [...activities, 'none']);
+
 export const workoutLogsTable = pgTable('workout_logs', {
+	activityType: activityEnum().default('workout'),
 	id: integer().primaryKey().generatedAlwaysAsIdentity(),
-	completed: boolean().notNull().default(false),
 	date: timestamp().notNull().unique(),
 });
