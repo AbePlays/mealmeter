@@ -57,7 +57,9 @@ function MealCard(props: MealCardProps) {
 					>
 						<LuChartPie />
 					</IconButton>
-					<Accordion.ItemIndicator />
+					<Accordion.ItemTrigger>
+						<Accordion.ItemIndicator />
+					</Accordion.ItemTrigger>
 				</HStack>
 			</Flex>
 			<Accordion.ItemContent>
